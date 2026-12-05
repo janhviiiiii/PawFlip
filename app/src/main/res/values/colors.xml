@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- PawFlip colour palette -->
+    <!-- Primary palette -->
     <color name="primary_purple">#6841B5</color>
     <color name="dark_purple">#402178</color>
     <color name="background">#F8F0FF</color>
@@ -17,6 +17,21 @@
     <!-- Standard colours -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+
+    <!-- Difficulty level icon colors -->
+    <color name="easy_icon">#48AD71</color>
+    <color name="medium_icon">#4B91DC</color>
+    <color name="hard_icon">#DD628E</color>
+
+    <!-- Difficulty level borders -->
+    <color name="easy_border">#A5DDB0</color>
+    <color name="medium_border">#A6C9F5</color>
+    <color name="hard_border">#F5A6C3</color>
+
+    <!-- Difficulty stars -->
+    <color name="star_active">#FFB52E</color>
+    <color name="star_inactive">#B9B1C8</color>
 
 </resources>
 

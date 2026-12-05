@@ -1,16 +1,16 @@
 package com.pawflip.memorymatch.activities;
 
 import android.os.Bundle;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.widget.Button;
-import android.widget.Toast;
-
 import com.pawflip.memorymatch.R;
+import com.pawflip.memorymatch.utils.Helper;
 
 public class MainActivity extends AppCompatActivity {
+
     private Button btnPlay;
     private Button btnSettings;
     private Button btnLeaderboard;
@@ -19,18 +19,18 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-//        EdgeToEdge.enable(this);
+
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        findViewById(R.id.flMainActivity)
-                .setBackgroundColor(0xFFF8F0FF);
+        Helper.setupWindowInsets(this, R.id.flMainActivity);
 
-        android.util.Log.d("PawFlip", "Home layout loaded");
         initializeViews();
         setupClickListeners();
     }
 
     private void initializeViews() {
+
         btnPlay = findViewById(R.id.btn_play);
         btnSettings = findViewById(R.id.btn_settings);
         btnLeaderboard = findViewById(R.id.btn_leaderboard);
@@ -39,16 +39,16 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupClickListeners() {
 
-        btnPlay.setOnClickListener(v -> showMessage("Play"));
+        btnPlay.setOnClickListener(v ->
+                Helper.goTo(this, LevelSelectionActivity.class));
 
-        btnSettings.setOnClickListener(v -> showMessage("Settings"));
+        btnSettings.setOnClickListener(v ->
+                Helper.showToast(this, R.string.settings));
 
-        btnLeaderboard.setOnClickListener(v -> showMessage("Leaderboard"));
+        btnLeaderboard.setOnClickListener(v ->
+                Helper.showToast(this, R.string.leaderboard));
 
-        btnAbout.setOnClickListener(v -> showMessage("About"));
-    }
-
-    private void showMessage(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+        btnAbout.setOnClickListener(v ->
+                Helper.showToast(this, R.string.about));
     }
 }

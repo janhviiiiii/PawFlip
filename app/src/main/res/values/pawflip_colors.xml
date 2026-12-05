@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Application colours -->
     <color name="paw_background">@color/background</color>
     <color name="paw_primary">@color/primary_purple</color>
     <color name="paw_text">@color/dark_purple</color>

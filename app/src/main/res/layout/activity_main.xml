@@ -1,147 +1,195 @@
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/flMainActivity"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/flMainActivity"
-    android:background="@color/paw_background">
+    android:background="@color/paw_background"
+    tools:context=".activities.MainActivity">
 
+    <!-- Left guideline: 10% -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.10" />
+
+    <!-- Right guideline: 90% -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.90" />
+
+    <!-- Top decorative wave -->
     <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:id="@+id/iv_wave_top"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:importantForAccessibility="no"
         android:scaleType="fitXY"
-        android:src="@drawable/bg_wave_top" />
+        android:src="@drawable/bg_wave_top"
+        app:layout_constraintHeight_percent="0.13"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Bottom decorative wave -->
     <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="120dp"
-        android:layout_gravity="bottom"
+        android:id="@+id/iv_wave_bottom"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:importantForAccessibility="no"
         android:scaleType="fitXY"
-        android:src="@drawable/bg_wave_bottom" />
+        android:src="@drawable/bg_wave_bottom"
+        app:layout_constraintHeight_percent="0.15"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Decorative paw -->
     <ImageView
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="24dp"
+        android:id="@+id/iv_bottom_paw"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="24dp"
         android:importantForAccessibility="no"
         android:rotation="20"
-        android:src="@drawable/ic_paw" />
+        android:src="@drawable/ic_paw"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
+    <!-- Scrollable main content -->
     <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:id="@+id/sv_home"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@id/guideline_left"
+        app:layout_constraintEnd_toEndOf="@id/guideline_right">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingStart="32dp"
-            android:paddingTop="48dp"
-            android:paddingEnd="32dp"
-            android:paddingBottom="64dp">
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp">
 
-            <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_paw" />
-
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Main content container -->
+            <LinearLayout
+                android:id="@+id/ll_home_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-black"
-                android:text="PawFlip"
-                android:textColor="@color/paw_text"
-                android:textSize="52sp"
-                android:textStyle="bold" />
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Memory Match"
-                android:textColor="@color/paw_text"
-                android:textSize="28sp"
-                android:textStyle="bold" />
+                <!-- Responsive logo container -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="20dp"
-                android:text="Test your memory skills!"
-                android:textColor="@color/paw_text"
-                android:textSize="16sp" />
+                    <ImageView
+                        android:id="@+id/iv_logo"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_paw"
+                        app:layout_constraintWidth_percent="0.20"
+                        app:layout_constraintDimensionRatio="1:1"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
 
-            <Button
-                android:id="@+id/btn_play"
-                android:layout_width="match_parent"
-                android:layout_height="64dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_button_primary"
-                android:backgroundTint="@null"
-                android:drawableStart="@drawable/ic_play"
-                android:drawablePadding="12dp"
-                android:fontFamily="sans-serif-medium"
-                android:paddingStart="24dp"
-                android:paddingEnd="24dp"
-                android:text="@string/play"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="24sp" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <Button
-                android:id="@+id/btn_settings"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_button_outline"
-                android:backgroundTint="@null"
-                android:drawableStart="@drawable/ic_settings"
-                android:drawablePadding="12dp"
-                android:fontFamily="sans-serif-medium"
-                android:paddingStart="24dp"
-                android:paddingEnd="24dp"
-                android:text="Settings"
-                android:textAllCaps="false"
-                android:textColor="@color/paw_text"
-                android:textSize="18sp" />
+                <!-- App name -->
+                <TextView
+                    android:id="@+id/tv_app_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:fontFamily="sans-serif-black"
+                    android:text="@string/app_name"
+                    android:textColor="@color/paw_heading"
+                    android:textSize="52sp"
+                    android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btn_leaderboard"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_button_outline"
-                android:backgroundTint="@null"
-                android:drawableStart="@drawable/ic_trophy"
-                android:drawablePadding="12dp"
-                android:fontFamily="sans-serif-medium"
-                android:paddingStart="24dp"
-                android:paddingEnd="24dp"
-                android:text="Leaderboard"
-                android:textAllCaps="false"
-                android:textColor="@color/paw_text"
-                android:textSize="18sp" />
+                <!-- Game title -->
+                <TextView
+                    android:id="@+id/tv_game_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/game_title"
+                    android:textColor="@color/paw_heading"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btn_about"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_button_outline"
-                android:backgroundTint="@null"
-                android:drawableStart="@drawable/ic_info"
-                android:drawablePadding="12dp"
-                android:fontFamily="sans-serif-medium"
-                android:paddingStart="24dp"
-                android:paddingEnd="24dp"
-                android:text="About"
-                android:textAllCaps="false"
-                android:textColor="@color/paw_text"
-                android:textSize="18sp" />
-        </LinearLayout>
+                <!-- Subtitle -->
+                <TextView
+                    android:id="@+id/tv_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="24dp"
+                    android:gravity="center"
+                    android:text="@string/home_subtitle"
+                    android:textColor="@color/paw_subtitle"
+                    android:textSize="16sp" />
+
+                <!-- Play -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_play"
+                    style="@style/PawFlip.Button.Primary"
+                    android:drawableStart="@drawable/ic_play"
+                    android:text="@string/play" />
+
+                <!-- Settings -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_settings"
+                    style="@style/PawFlip.Button.Secondary"
+                    android:layout_marginTop="12dp"
+                    android:drawableStart="@drawable/ic_settings"
+                    android:drawableTint="@color/paw_button_text"
+                    android:text="@string/settings" />
+
+                <!-- Leaderboard -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_leaderboard"
+                    style="@style/PawFlip.Button.Secondary"
+                    android:layout_marginTop="12dp"
+                    android:drawableStart="@drawable/ic_trophy"
+                    android:drawableTint="@color/paw_button_text"
+                    android:text="@string/leaderboard" />
+
+                <!-- About -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_about"
+                    style="@style/PawFlip.Button.Secondary"
+                    android:layout_marginTop="12dp"
+                    android:drawableStart="@drawable/ic_info"
+                    android:drawableTint="@color/paw_button_text"
+                    android:text="@string/about" />
+
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
     </ScrollView>
-</FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

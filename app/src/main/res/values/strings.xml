@@ -1,4 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Application -->
     <string name="app_name">PawFlip</string>
+    <string name="game_title">Memory Match</string>
+    <string name="home_subtitle">Test your memory skills!</string>
+    <string name="tagline">Flip • Match • Win!</string>
+
+    <!-- Home screen -->
     <string name="play">Play</string>
+    <string name="settings">Settings</string>
+    <string name="leaderboard">Leaderboard</string>
+    <string name="about">About</string>
+
+    <!-- Level selection screen -->
+    <string name="select_level">Select Level</string>
+    <string name="choose_challenge">Choose your challenge!</string>
+
+    <string name="level_easy">Easy</string>
+    <string name="level_medium">Medium</string>
+    <string name="level_hard">Hard</string>
+
+    <string name="easy_grid">3 × 4</string>
+    <string name="medium_grid">4 × 4</string>
+    <string name="hard_grid">4 × 5</string>
+
+    <string name="easy_cards">12 cards</string>
+    <string name="medium_cards">16 cards</string>
+    <string name="hard_cards">20 cards</string>
+
+    <string name="easy_stars">★☆☆</string>
+    <string name="medium_stars">★★☆</string>
+    <string name="hard_stars">★★★</string>
+
+    <string name="back">Go back</string>
+    <string name="level_selected">%1$s selected • %2$d cards</string>
 </resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <path
+        android:fillColor="@color/medium_icon"
+        android:pathData="
+            M4,4 h12 v12 h-12 Z
+            M19,4 h12 v12 h-12 Z
+            M34,4 h12 v12 h-12 Z
+            M49,4 h12 v12 h-12 Z
+
+            M4,19 h12 v12 h-12 Z
+            M19,19 h12 v12 h-12 Z
+            M34,19 h12 v12 h-12 Z
+            M49,19 h12 v12 h-12 Z
+
+            M4,34 h12 v12 h-12 Z
+            M19,34 h12 v12 h-12 Z
+            M34,34 h12 v12 h-12 Z
+            M49,34 h12 v12 h-12 Z
+
+            M4,49 h12 v12 h-12 Z
+            M19,49 h12 v12 h-12 Z
+            M34,49 h12 v12 h-12 Z
+            M49,49 h12 v12 h-12 Z" />
+
+</vector>

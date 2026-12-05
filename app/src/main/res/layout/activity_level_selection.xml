@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/levelSelectionRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paw_background"
+    tools:context=".activities.LevelSelectionActivity">
+
+    <!-- Left guideline -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.07" />
+
+    <!-- Right guideline -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.93" />
+
+    <!-- Top wave -->
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@drawable/bg_wave_top"
+        android:scaleType="fitXY"
+        android:importantForAccessibility="no"
+        app:layout_constraintHeight_percent="0.10"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Bottom wave -->
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@drawable/bg_wave_bottom"
+        android:scaleType="fitXY"
+        android:importantForAccessibility="no"
+        app:layout_constraintHeight_percent="0.12"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Decorative paw -->
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:src="@drawable/ic_paw"
+        android:rotation="20"
+        android:importantForAccessibility="no"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintDimensionRatio="H,1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="@id/guide_left"
+        app:layout_constraintEnd_toEndOf="@id/guide_right">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:padding="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/back"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/select_level"
+            android:textColor="@color/paw_heading"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/btn_back"
+            app:layout_constraintEnd_toStartOf="@id/header_spacer"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <Space
+            android:id="@+id/header_spacer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintWidth_percent="0.14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Scrollable level content -->
+    <ScrollView
+        android:id="@+id/sv_levels"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@id/guide_left"
+        app:layout_constraintEnd_toEndOf="@id/guide_right">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:paddingTop="24dp"
+            android:paddingBottom="48dp">
+
+            <!-- EASY LEVEL -->
+            <LinearLayout
+                android:id="@+id/card_easy"
+                style="@style/PawFlip.LevelCard"
+                android:background="@drawable/bg_level_easy">
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:adjustViewBounds="true"
+                    android:src="@drawable/ic_level_easy"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:layout_marginStart="20dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/PawFlip.LevelTitle"
+                        android:text="@string/level_easy" />
+
+                    <TextView
+                        style="@style/PawFlip.LevelDescription"
+                        android:text="@string/easy_grid" />
+
+                    <TextView
+                        style="@style/PawFlip.LevelDescription"
+                        android:text="@string/easy_cards" />
+
+                    <TextView
+                        style="@style/PawFlip.LevelStars"
+                        android:text="@string/easy_stars" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- MEDIUM LEVEL -->
+            <LinearLayout
+                android:id="@+id/card_medium"
+                style="@style/PawFlip.LevelCard"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_level_medium">
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:adjustViewBounds="true"
+                    android:src="@drawable/ic_level_medium"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:layout_marginStart="20dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/PawFlip.LevelTitle"
+                        android:text="@string/level_medium" />
+
+                    <TextView
+                        style="@style/PawFlip.LevelDescription"
+                        android:text="@string/medium_grid" />
+
+                    <TextView
+                        style="@style/PawFlip.LevelDescription"
+                        android:text="@string/medium_cards" />
+
+                    <TextView
+                        style="@style/PawFlip.LevelStars"
+                        android:text="@string/medium_stars" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- HARD LEVEL -->
+            <LinearLayout
+                android:id="@+id/card_hard"
+                style="@style/PawFlip.LevelCard"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_level_hard">
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:adjustViewBounds="true"
+                    android:src="@drawable/ic_level_hard"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:layout_marginStart="20dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/PawFlip.LevelTitle"
+                        android:text="@string/level_hard" />
+
+                    <TextView
+                        style="@style/PawFlip.LevelDescription"
+                        android:text="@string/hard_grid" />
+
+                    <TextView
+                        style="@style/PawFlip.LevelDescription"
+                        android:text="@string/hard_cards" />
+
+                    <TextView
+                        style="@style/PawFlip.LevelStars"
+                        android:text="@string/hard_stars" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Footer -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:gravity="center"
+                android:text="@string/choose_challenge"
+                android:textColor="@color/paw_subtitle"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
