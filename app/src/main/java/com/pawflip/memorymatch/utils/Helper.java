@@ -15,7 +15,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 import java.io.Serializable;
 import java.util.Locale;
-
+import java.text.DateFormat;
+import java.util.Date;
 public final class Helper {
 
     // Prevent unnecessary object creation
@@ -393,4 +394,31 @@ public final class Helper {
     public static boolean isEmpty(String value) {
         return value == null || value.trim().isEmpty();
     }
+
+    public static String formatDate(long timestamp) {
+
+        DateFormat dateFormat = DateFormat.getDateInstance(
+                DateFormat.MEDIUM
+        );
+
+        return dateFormat.format(new Date(timestamp));
+    }
+
+    public static String formatStars(int stars) {
+
+        int rating = Math.max(0, Math.min(3, stars));
+
+        StringBuilder result = new StringBuilder();
+
+        for (int i = 1; i <= 3; i++) {
+
+            result.append(
+                    i <= rating ? "★" : "☆"
+            );
+        }
+
+        return result.toString();
+    }
+
+
 }

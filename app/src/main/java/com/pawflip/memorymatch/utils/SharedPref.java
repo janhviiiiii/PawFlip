@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
-
+import com.pawflip.memorymatch.algorithms.LeaderboardSorter;
 import com.pawflip.memorymatch.models.Difficulty;
 import com.pawflip.memorymatch.models.GameResult;
 
@@ -61,6 +61,15 @@ public final class SharedPref {
 
     public static final int MAX_GAME_HISTORY = 100;
 
+    private static final String KEY_TOP_RESULTS_EASY = "top_results_easy";
+    private static final String KEY_TOP_RESULTS_MEDIUM = "top_results_medium";
+    private static final String KEY_TOP_RESULTS_HARD = "top_results_hard";
+    private static final String KEY_TOTAL_GAMES_EASY = "total_games_easy";
+    private static final String KEY_TOTAL_GAMES_MEDIUM = "total_games_medium";
+    private static final String KEY_TOTAL_GAMES_HARD = "total_games_hard";
+    private static final String KEY_LEADERBOARD_INITIALIZED = "leaderboard_initialized";
+    public static final int MAX_LEADERBOARD_RESULTS = 10;
+
     private static final Type HISTORY_TYPE =
             new TypeToken<List<GameResult>>() {
             }.getType();
@@ -74,6 +83,186 @@ public final class SharedPref {
                 );
 
         gson = new Gson();
+
+        initializeLeaderboard();
+    }
+
+    private void initializeLeaderboard() {
+
+        if (getBoolean(
+                KEY_LEADERBOARD_INITIALIZED,
+                false
+        )) {
+            return;
+        }
+
+        List<GameResult> history = getAllResults();
+
+        SharedPreferences.Editor editor =
+                preferences.edit();
+
+        int overallHighScore = getHighScore();
+
+        long totalPlayTime = 0L;
+
+        for (GameResult result : history) {
+
+            overallHighScore = Math.max(
+                    overallHighScore,
+                    result.getScore()
+            );
+
+            totalPlayTime += result.getElapsedSeconds();
+        }
+
+        for (Difficulty difficulty : Difficulty.values()) {
+
+            List<GameResult> filteredResults =
+                    new ArrayList<>();
+
+            int highScore = getHighScore(difficulty);
+
+            for (GameResult result : history) {
+
+                if (result.getDifficulty() == difficulty) {
+
+                    filteredResults.add(result);
+
+                    highScore = Math.max(
+                            highScore,
+                            result.getScore()
+                    );
+                }
+            }
+
+            List<GameResult> topResults =
+                    LeaderboardSorter.getTopResults(
+                            filteredResults,
+                            MAX_LEADERBOARD_RESULTS
+                    );
+
+            editor.putString(
+                    getTopResultsKey(difficulty),
+                    gson.toJson(topResults)
+            );
+
+            editor.putInt(
+                    getTotalGamesKey(difficulty),
+                    Math.max(
+                            getTotalGamesPlayed(difficulty),
+                            filteredResults.size()
+                    )
+            );
+
+            editor.putInt(
+                    getHighScoreKey(difficulty),
+                    highScore
+            );
+        }
+
+        editor.putInt(
+                KEY_HIGH_SCORE,
+                overallHighScore
+        );
+
+        editor.putInt(
+                KEY_TOTAL_GAMES,
+                Math.max(
+                        getTotalGamesPlayed(),
+                        history.size()
+                )
+        );
+
+        editor.putLong(
+                KEY_TOTAL_PLAY_TIME,
+                Math.max(
+                        getTotalPlayTime(),
+                        totalPlayTime
+                )
+        );
+
+        editor.putBoolean(
+                KEY_LEADERBOARD_INITIALIZED,
+                true
+        );
+
+        editor.apply();
+    }
+
+    public List<GameResult> getTopResults(
+            Difficulty difficulty
+    ) {
+
+        List<GameResult> results = getObject(
+                getTopResultsKey(difficulty),
+                HISTORY_TYPE
+        );
+
+        return results != null
+                ? results
+                : new ArrayList<>();
+    }
+
+    public int getTotalGamesPlayed(
+            Difficulty difficulty
+    ) {
+
+        return getInt(
+                getTotalGamesKey(difficulty),
+                DEFAULT_TOTAL_GAMES
+        );
+    }
+
+    public GameResult getBestResult(
+            Difficulty difficulty
+    ) {
+
+        List<GameResult> results =
+                getTopResults(difficulty);
+
+        return results.isEmpty()
+                ? null
+                : results.get(0);
+    }
+
+    private String getTopResultsKey(Difficulty difficulty) {
+
+        switch (difficulty) {
+
+            case EASY:
+                return KEY_TOP_RESULTS_EASY;
+
+            case MEDIUM:
+                return KEY_TOP_RESULTS_MEDIUM;
+
+            case HARD:
+                return KEY_TOP_RESULTS_HARD;
+
+            default:
+                throw new IllegalArgumentException(
+                        "Invalid difficulty"
+                );
+        }
+    }
+
+    private String getTotalGamesKey(Difficulty difficulty) {
+
+        switch (difficulty) {
+
+            case EASY:
+                return KEY_TOTAL_GAMES_EASY;
+
+            case MEDIUM:
+                return KEY_TOTAL_GAMES_MEDIUM;
+
+            case HARD:
+                return KEY_TOTAL_GAMES_HARD;
+
+            default:
+                throw new IllegalArgumentException(
+                        "Invalid difficulty"
+                );
+        }
     }
 
     public static synchronized SharedPref getInstance(
@@ -276,9 +465,21 @@ public final class SharedPref {
             return;
         }
 
+        Difficulty difficulty = result.getDifficulty();
+
         List<GameResult> history = getAllResults();
 
+        List<GameResult> topResults =
+                getTopResults(difficulty);
+
         for (GameResult existing : history) {
+
+            if (result.getId().equals(existing.getId())) {
+                return;
+            }
+        }
+
+        for (GameResult existing : topResults) {
 
             if (result.getId().equals(existing.getId())) {
                 return;
@@ -288,11 +489,16 @@ public final class SharedPref {
         history.add(0, result);
 
         while (history.size() > MAX_GAME_HISTORY) {
+
             history.remove(history.size() - 1);
         }
 
-        String difficultyKey =
-                getHighScoreKey(result.getDifficulty());
+        topResults.add(result);
+
+        topResults = LeaderboardSorter.getTopResults(
+                topResults,
+                MAX_LEADERBOARD_RESULTS
+        );
 
         int overallHighScore = Math.max(
                 getHighScore(),
@@ -300,7 +506,7 @@ public final class SharedPref {
         );
 
         int difficultyHighScore = Math.max(
-                getHighScore(result.getDifficulty()),
+                getHighScore(difficulty),
                 result.getScore()
         );
 
@@ -309,17 +515,25 @@ public final class SharedPref {
                         KEY_GAME_HISTORY,
                         gson.toJson(history)
                 )
+                .putString(
+                        getTopResultsKey(difficulty),
+                        gson.toJson(topResults)
+                )
                 .putInt(
                         KEY_HIGH_SCORE,
                         overallHighScore
                 )
                 .putInt(
-                        difficultyKey,
+                        getHighScoreKey(difficulty),
                         difficultyHighScore
                 )
                 .putInt(
                         KEY_TOTAL_GAMES,
                         getTotalGamesPlayed() + 1
+                )
+                .putInt(
+                        getTotalGamesKey(difficulty),
+                        getTotalGamesPlayed(difficulty) + 1
                 )
                 .putLong(
                         KEY_TOTAL_PLAY_TIME,
@@ -445,6 +659,12 @@ public final class SharedPref {
                 .remove(KEY_HIGH_SCORE_HARD)
                 .remove(KEY_TOTAL_GAMES)
                 .remove(KEY_TOTAL_PLAY_TIME)
+                .remove(KEY_TOP_RESULTS_EASY)
+                .remove(KEY_TOP_RESULTS_MEDIUM)
+                .remove(KEY_TOP_RESULTS_HARD)
+                .remove(KEY_TOTAL_GAMES_EASY)
+                .remove(KEY_TOTAL_GAMES_MEDIUM)
+                .remove(KEY_TOTAL_GAMES_HARD)
                 .apply();
     }
 

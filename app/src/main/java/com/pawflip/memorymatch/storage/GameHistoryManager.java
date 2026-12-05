@@ -30,6 +30,18 @@ public class GameHistoryManager {
         return sharedPref.getResultsByDifficulty(difficulty);
     }
 
+    public List<GameResult> getLeaderboard(
+            Difficulty difficulty
+    ) {
+        return sharedPref.getTopResults(difficulty);
+    }
+
+    public GameResult getBestResult(
+            Difficulty difficulty
+    ) {
+        return sharedPref.getBestResult(difficulty);
+    }
+
     public GameResult getLatestResult() {
         return sharedPref.getLatestResult();
     }
@@ -44,6 +56,12 @@ public class GameHistoryManager {
 
     public int getTotalGamesPlayed() {
         return sharedPref.getTotalGamesPlayed();
+    }
+
+    public int getTotalGamesPlayed(
+            Difficulty difficulty
+    ) {
+        return sharedPref.getTotalGamesPlayed(difficulty);
     }
 
     public int getHistoryCount() {

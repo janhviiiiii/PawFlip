@@ -90,4 +90,25 @@
     <string name="star_rating">%1$d out of 3 stars</string>
     <string name="star_filled">★</string>
     <string name="star_empty">☆</string>
+
+    <string name="personal_best">Your Personal Best</string>
+    <string name="leaderboard_subtitle">Beat your own high scores!</string>
+    <string name="best_score">Best Score</string>
+    <string name="games_played">Games Played</string>
+    <string name="top_performances">Top 10 Performances</string>
+    <string name="offline_leaderboard">Offline Personal Leaderboard</string>
+
+    <string name="no_records">No Records Yet!</string>
+    <string name="no_records_message">Complete a game in this difficulty to earn a spot on your leaderboard.</string>
+    <string name="play_now">Play Now</string>
+
+    <string name="best_performance">Personal Best</string>
+    <string name="game_attempt">Game Attempt</string>
+    <string name="rank_number">#%1$d</string>
+    <string name="rank_description">Rank %1$d</string>
+    <string name="points">points</string>
+    <string name="leaderboard_details">%1$d moves • %2$s</string>
+    <string name="leaderboard_accuracy">%1$.1f%% accuracy</string>
+    <string name="leaderboard_stars">%1$s</string>
+    
 </resources>

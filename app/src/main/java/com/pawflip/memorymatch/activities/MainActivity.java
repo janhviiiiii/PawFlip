@@ -43,10 +43,12 @@ public class MainActivity extends AppCompatActivity {
                 Helper.goTo(this, LevelSelectionActivity.class));
 
         btnSettings.setOnClickListener(v ->
-                Helper.showToast(this, R.string.settings));
+                Helper.showToast(this, R.string.settings)
+        );
 
         btnLeaderboard.setOnClickListener(v ->
-                Helper.showToast(this, R.string.leaderboard));
+                Helper.goTo(this, LeaderboardActivity.class)
+        );
 
         btnAbout.setOnClickListener(v ->
                 Helper.showToast(this, R.string.about));

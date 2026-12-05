@@ -2,8 +2,7 @@
 <resources>
 
     <!-- Common button style -->
-    <style name="PawFlip.Button"
-        parent="Widget.AppCompat.Button">
+    <style name="PawFlip.Button" parent="Widget.AppCompat.Button">
 
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -28,8 +27,7 @@
     </style>
 
     <!-- Primary button -->
-    <style name="PawFlip.Button.Primary"
-        parent="PawFlip.Button">
+    <style name="PawFlip.Button.Primary" parent="PawFlip.Button">
 
         <item name="android:background">@drawable/bg_button_primary</item>
         <item name="android:textColor">@color/paw_primary_button_text</item>
@@ -42,8 +40,7 @@
     </style>
 
     <!-- Secondary button -->
-    <style name="PawFlip.Button.Secondary"
-        parent="PawFlip.Button">
+    <style name="PawFlip.Button.Secondary" parent="PawFlip.Button">
 
         <item name="android:background">@drawable/bg_button_outline</item>
         <item name="android:textColor">@color/paw_button_text</item>
@@ -160,5 +157,38 @@
         <item name="android:textColor">@color/star_inactive</item>
         <item name="android:textSize">36sp</item>
         <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="PawFlip.FilterButton" parent="PawFlip.Button.Secondary">
+
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:background">
+            @drawable/bg_filter_unselected
+        </item>
+
+    </style>
+
+    <style name="PawFlip.LeaderboardTitle" parent="">
+
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/paw_heading</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+
+    </style>
+
+    <style name="PawFlip.LeaderboardDescription" parent="">
+
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/paw_subtitle</item>
+        <item name="android:textSize">12sp</item>
+
     </style>
 </resources>
