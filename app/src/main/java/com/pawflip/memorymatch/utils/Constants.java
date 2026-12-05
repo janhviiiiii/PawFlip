@@ -44,9 +44,14 @@ public final class Constants {
     public static final long INITIAL_TIME = 0L;
     public static final int CARDS_PER_PAIR = 2;
 
+    public static final int POINTS_PER_MATCH = 100;
+    public static final int MISMATCH_PENALTY = 10;
+
     // Logging tags
     public static final String TAG_APP = "PawFlip";
     public static final String TAG_GAME = "PawFlip_Game";
     public static final String TAG_NETWORK = "PawFlip_Network";
     public static final String TAG_DATABASE = "PawFlip_Database";
+
+
 }
