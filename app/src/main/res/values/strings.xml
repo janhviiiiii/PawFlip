@@ -35,4 +35,59 @@
 
     <string name="back">Go back</string>
     <string name="level_selected">%1$s selected • %2$d cards</string>
+
+    <string name="game_level">%1$s Level</string>
+    <string name="time">Time</string>
+    <string name="moves">Moves</string>
+    <string name="score">Score</string>
+    <string name="pairs_matched">Pairs matched</string>
+    <string name="pairs_count">%1$d / %2$d</string>
+    <string name="restart_game">Restart Game</string>
+    <string name="pause_game">Pause Game</string>
+    <string name="resume_game">Resume Game</string>
+    <string name="quit_game">Quit Game</string>
+    <string name="game_paused">Game Paused</string>
+    <string name="game_completed">Congratulations!</string>
+    <string name="game_completed_message">You matched all the pairs!\n\nScore: %1$d\nMoves: %2$d\nTime: %3$s</string>
+    <string name="restart_confirmation">Do you want to restart this game?</string>
+    <string name="quit_confirmation">Your current game progress will be lost.</string>
+    <string name="cancel">Cancel</string>
+    <string name="play_again">Play Again</string>
+    <string name="select_another_level">Select Level</string>
+    <string name="initial_number">0</string>
+    <string name="initial_timer">00:00</string>
+    <string name="initial_pairs">0 / 0</string>
+    <string name="hidden_card">Hidden card %1$d</string>
+    <string name="revealed_card">Card %1$d: %2$s</string>
+    <string name="matched_card">Matched card %1$d: %2$s</string>
+
+    <string-array name="card_animal_names">
+        <item>Cat</item>
+        <item>Dog</item>
+        <item>Rabbit</item>
+        <item>Bear</item>
+        <item>Fox</item>
+        <item>Panda</item>
+        <item>Koala</item>
+        <item>Pig</item>
+        <item>Mouse</item>
+        <item>Lion</item>
+    </string-array>
+
+    <string name="result_title">Congratulations!</string>
+    <string name="result_subtitle">You matched all the pairs!</string>
+    <string name="level_completed">%1$s Level Completed</string>
+    <string name="your_score">Your Score</string>
+    <string name="time_taken">Time Taken</string>
+    <string name="total_moves">Total Moves</string>
+    <string name="accuracy">Accuracy</string>
+    <string name="accuracy_value">%1$.1f%%</string>
+    <string name="home">Home</string>
+    <string name="rating_excellent">Excellent!</string>
+    <string name="rating_good">Well done!</string>
+    <string name="rating_practice">Keep practicing!</string>
+    <string name="result_unavailable">Game result unavailable</string>
+    <string name="star_rating">%1$d out of 3 stars</string>
+    <string name="star_filled">★</string>
+    <string name="star_empty">☆</string>
 </resources>

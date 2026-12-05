@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/resultRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paw_background">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/result_guide_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.07" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/result_guide_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.93" />
+
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_wave_top"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.13"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_wave_bottom"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.15"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/result_guide_right"
+        app:layout_constraintStart_toStartOf="@id/result_guide_left"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_trophy"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintDimensionRatio="H,1:1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.24"
+                    app:tint="@color/star_active" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/result_title"
+                android:textColor="@color/paw_heading"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="@string/result_subtitle"
+                android:textColor="@color/paw_subtitle"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tv_result_difficulty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_game_stat"
+                android:gravity="center"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:textColor="@color/paw_button_text"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_result_score"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/your_score"
+                    android:textColor="@color/paw_subtitle"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tv_result_score"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/initial_number"
+                    android:textColor="@color/paw_primary"
+                    android:textSize="44sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/star_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/star_one"
+                        style="@style/PawFlip.ResultStar" />
+
+                    <TextView
+                        android:id="@+id/star_two"
+                        style="@style/PawFlip.ResultStar"
+                        android:layout_marginHorizontal="8dp" />
+
+                    <TextView
+                        android:id="@+id/star_three"
+                        style="@style/PawFlip.ResultStar" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_rating_message"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/paw_button_text"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    style="@style/PawFlip.ResultStat"
+                    android:layout_marginEnd="5dp">
+
+                    <TextView
+                        style="@style/PawFlip.GameStatLabel"
+                        android:text="@string/time_taken" />
+
+                    <TextView
+                        android:id="@+id/tv_result_time"
+                        style="@style/PawFlip.GameStatValue"
+                        android:text="@string/initial_timer" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/PawFlip.ResultStat"
+                    android:layout_marginStart="5dp">
+
+                    <TextView
+                        style="@style/PawFlip.GameStatLabel"
+                        android:text="@string/total_moves" />
+
+                    <TextView
+                        android:id="@+id/tv_result_moves"
+                        style="@style/PawFlip.GameStatValue"
+                        android:text="@string/initial_number" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    style="@style/PawFlip.ResultStat"
+                    android:layout_marginEnd="5dp">
+
+                    <TextView
+                        style="@style/PawFlip.GameStatLabel"
+                        android:text="@string/pairs_matched" />
+
+                    <TextView
+                        android:id="@+id/tv_result_pairs"
+                        style="@style/PawFlip.GameStatValue"
+                        android:text="@string/initial_pairs" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/PawFlip.ResultStat"
+                    android:layout_marginStart="5dp">
+
+                    <TextView
+                        style="@style/PawFlip.GameStatLabel"
+                        android:text="@string/accuracy" />
+
+                    <TextView
+                        android:id="@+id/tv_result_accuracy"
+                        style="@style/PawFlip.GameStatValue" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_play_again"
+                style="@style/PawFlip.Button.Primary"
+                android:layout_marginTop="24dp"
+                android:drawableStart="@drawable/ic_restart"
+                android:text="@string/play_again"
+                android:textSize="18sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_select_level"
+                style="@style/PawFlip.Button.Secondary"
+                android:layout_marginTop="10dp"
+                android:text="@string/select_another_level" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_home"
+                style="@style/PawFlip.Button.Secondary"
+                android:layout_marginTop="10dp"
+                android:drawableStart="@drawable/ic_home"
+                android:text="@string/home" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="@string/tagline"
+                android:textColor="@color/paw_subtitle"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
