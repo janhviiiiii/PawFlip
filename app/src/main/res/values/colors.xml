@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- PawFlip colour palette -->
+    <color name="primary_purple">#6841B5</color>
+    <color name="dark_purple">#402178</color>
+    <color name="background">#F8F0FF</color>
+    <color name="lavender">#DCC8FA</color>
+    <color name="card_purple">#9670DD</color>
+    <color name="button_outline">#C4A6F5</color>
+
+    <!-- Difficulty levels -->
+    <color name="easy_green">#D5F4D9</color>
+    <color name="medium_blue">#D2E5FF</color>
+    <color name="hard_pink">#FFD0E3</color>
+
+    <!-- Standard colours -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+</resources>
+
+    <!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<resources>-->
+
+<!--    <color name="primary_purple">#6841B5</color>-->
+<!--    <color name="dark_purple">#402178</color>-->
+<!--    <color name="background">#F8F0FF</color>-->
+<!--    <color name="lavender">#DCC8FA</color>-->
+<!--    <color name="card_purple">#9670DD</color>-->
+<!--    <color name="button_outline">#C4A6F5</color>-->
+<!--    <color name="easy_green">#D5F4D9</color>-->
+<!--    <color name="medium_blue">#D2E5FF</color>-->
+<!--    <color name="hard_pink">#FFD0E3</color>-->
+
+<!--    <color name="black">#FFFFFFFF</color>-->
+<!--    <color name="white">#FFFFFFFF</color>-->
+<!--</resources>-->

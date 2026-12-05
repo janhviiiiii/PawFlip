@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="paw_background">@color/background</color>
+    <color name="paw_primary">@color/primary_purple</color>
+    <color name="paw_text">@color/dark_purple</color>
+    <color name="paw_dark">@color/dark_purple</color>
+    <color name="paw_lavender">@color/lavender</color>
+    <color name="paw_card">@color/card_purple</color>
+    <color name="paw_outline">@color/button_outline</color>
+
+    <!-- Text colours -->
+    <color name="paw_heading">#402178</color>
+    <color name="paw_subtitle">#8068A3</color>
+    <color name="paw_button_text">#7952BA</color>
+    <color name="paw_primary_button_text">#FFFFFF</color>
+
+</resources>
