@@ -52,4 +52,12 @@ public final class Constants {
     public static final float BACKGROUND_MUSIC_VOLUME = 0.25f;
 
     public static final float SOUND_EFFECT_VOLUME = 0.70f;
+
+    public static final long SPLASH_DURATION = 1800L;
+
+    public static final long SPLASH_LOGO_ANIMATION_DURATION = 700L;
+
+    public static final long SPLASH_TEXT_ANIMATION_DURATION = 600L;
+
+    public static final long SPLASH_TEXT_ANIMATION_DELAY = 250L;
 }

@@ -152,4 +152,36 @@
     <string name="restore">Restore</string>
     <string name="app_version">PawFlip • Version %1$s</string>
     <string name="audio_assets_pending">Audio files will be available in a future update</string>
+
+    <string name="about_description">Flip, match and discover adorable animals while challenging your memory and concentration!</string>
+
+    <string name="about_version">Version %1$s</string>
+
+    <string name="about_how_to_play">How to Play</string>
+    <string name="about_step_one">1. Choose a difficulty level.</string>
+    <string name="about_step_two">2. Tap any card to reveal an animal.</string>
+    <string name="about_step_three">3. Flip another card to find its match.</string>
+    <string name="about_step_four">4. Remember the positions of unmatched cards.</string>
+    <string name="about_step_five">5. Match all pairs to win!</string>
+
+    <string name="about_difficulty_levels">Difficulty Levels</string>
+    <string name="about_level_details">%1$d × %2$d • %3$d cards • %4$d pairs</string>
+
+    <string name="about_scoring_rules">Scoring Rules</string>
+    <string name="about_correct_match">Correct match: +%1$d points</string>
+    <string name="about_incorrect_match">Incorrect match: −%1$d points</string>
+    <string name="about_minimum_score">Your score never goes below zero.</string>
+
+    <string name="about_star_ratings">Star Ratings</string>
+    <string name="about_three_stars">★★★  60%% accuracy or higher</string>
+    <string name="about_two_stars">★★☆  40%% to below 60%% accuracy</string>
+    <string name="about_one_star">★☆☆  Below 40%% accuracy</string>
+    <string name="about_accuracy_description">Accuracy is calculated using successful matches divided by total moves.</string>
+
+    <string name="about_quick_tips">Quick Tips</string>
+    <string name="about_tips_description">Remember card positions and avoid random guesses. Try to complete the game in fewer moves and beat your personal best on the leaderboard!</string>
+
+    <string name="about_play_now">Play Now</string>
+
+    <string name="splash_loading">Getting ready...</string>
 </resources>

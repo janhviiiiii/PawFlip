@@ -30,4 +30,24 @@
     <style name="Theme.PawFlip"
         parent="Base.Theme.PawFlip" />
 
+    <style name="Theme.PawFlip.Splash"
+        parent="Theme.PawFlip">
+
+        <item name="android:windowBackground">
+            @color/paw_background
+        </item>
+
+        <item name="android:statusBarColor">
+            @color/paw_background
+        </item>
+
+        <item name="android:navigationBarColor">
+            @color/paw_background
+        </item>
+
+        <item name="android:windowLightStatusBar">
+            true
+        </item>
+
+    </style>
 </resources>

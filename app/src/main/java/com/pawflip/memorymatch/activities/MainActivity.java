@@ -50,7 +50,8 @@ public class MainActivity extends AppCompatActivity {
                 Helper.goTo(this, LeaderboardActivity.class)
         );
 
-        btnAbout.setOnClickListener(v ->
-                Helper.showToast(this, R.string.about));
+        btnAbout.setOnClickListener(
+                view -> Helper.goTo(this, AboutActivity.class)
+        );
     }
 }
