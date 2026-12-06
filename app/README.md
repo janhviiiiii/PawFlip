@@ -1,4 +1,4 @@
-# 🐾 PawFlip
+~~# 🐾 PawFlip
 
 ### Memory Match
 
@@ -146,4 +146,4 @@ Core gameplay, local leaderboard, settings, audio and About screen are implement
 
 ---
 
-**🐾 PawFlip — Flip • Match • Win!**
+**🐾 PawFlip — Flip • Match • Win!**~~

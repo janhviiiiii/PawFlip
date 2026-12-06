@@ -22,7 +22,8 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
-
+import androidx.appcompat.app.AlertDialog;
+import com.pawflip.memorymatch.R;
 public final class Helper {
 
     // Prevent unnecessary object creation
@@ -469,6 +470,28 @@ public final class Helper {
 
             return "Unknown";
         }
+    }
+
+    public static void closeApp(Activity activity) {
+
+        activity.finishAndRemoveTask();
+    }
+
+    public static void showExitDialog(Activity activity) {
+
+        new AlertDialog.Builder(activity)
+                .setTitle(R.string.exit_app_title)
+                .setMessage(R.string.exit_app_message)
+                .setIcon(R.drawable.ic_paw)
+                .setPositiveButton(
+                        R.string.exit_app,
+                        (dialog, which) -> closeApp(activity)
+                )
+                .setNegativeButton(
+                        R.string.cancel,
+                        (dialog, which) -> dialog.dismiss()
+                )
+                .show();
     }
 
 }

@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.pawflip.memorymatch.R;
@@ -27,6 +28,22 @@ public class MainActivity extends AppCompatActivity {
 
         initializeViews();
         setupClickListeners();
+
+        setupBackNavigation();
+    }
+
+    private void setupBackNavigation() {
+
+        getOnBackPressedDispatcher().addCallback(
+                this,
+                new OnBackPressedCallback(true) {
+
+                    @Override
+                    public void handleOnBackPressed() {
+                        Helper.showExitDialog(MainActivity.this);
+                    }
+                }
+        );
     }
 
     private void initializeViews() {
