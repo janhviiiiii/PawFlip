@@ -5,18 +5,25 @@
         parent="Theme.Material3.Light.NoActionBar">
 
         <item name="colorPrimary">@color/paw_primary</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/lavender</item>
+        <item name="colorOnPrimary">@color/paw_primary_button_text</item>
+
+        <item name="colorSecondary">@color/paw_lavender</item>
+        <item name="colorSurface">@color/paw_surface</item>
+        <item name="colorOnSurface">@color/paw_text</item>
+        <item name="colorOnBackground">@color/paw_text</item>
+
+        <item name="colorControlActivated">@color/paw_switch_checked</item>
+        <item name="colorControlNormal">@color/paw_switch_unchecked</item>
 
         <item name="android:windowBackground">@color/paw_background</item>
         <item name="android:colorBackground">@color/paw_background</item>
 
-        <item name="android:statusBarColor">@color/lavender</item>
+        <item name="android:statusBarColor">@color/paw_lavender</item>
+        <item name="android:navigationBarColor">@color/paw_lavender</item>
         <item name="android:windowLightStatusBar">true</item>
 
-        <item name="android:navigationBarColor">@color/lavender</item>
-
         <item name="android:textColorPrimary">@color/paw_text</item>
+        <item name="android:textColorSecondary">@color/paw_subtitle</item>
 
     </style>
 
@@ -24,47 +31,3 @@
         parent="Base.Theme.PawFlip" />
 
 </resources>
-
-<!--<?xml version="1.0" encoding="utf-8"?>-->
-<!--<resources>-->
-
-<!--    <style name="Base.Theme.PawFlip" parent="Theme.Material3.Light.NoActionBar">-->
-
-<!--        &lt;!&ndash; Primary colours &ndash;&gt;-->
-<!--        <item name="colorPrimary">@color/paw_primary</item>-->
-<!--        <item name="colorOnPrimary">@color/white</item>-->
-<!--        <item name="colorSecondary">@color/lavender</item>-->
-
-<!--        &lt;!&ndash; Application background &ndash;&gt;-->
-<!--        <item name="android:windowBackground">@color/paw_background</item>-->
-<!--        <item name="android:colorBackground">@color/paw_background</item>-->
-
-<!--        &lt;!&ndash; Status bar &ndash;&gt;-->
-<!--        <item name="android:statusBarColor">@color/lavender</item>-->
-<!--        <item name="android:windowLightStatusBar">true</item>-->
-
-<!--        &lt;!&ndash; Navigation bar &ndash;&gt;-->
-<!--        <item name="android:navigationBarColor">@color/lavender</item>-->
-<!--&lt;!&ndash;        <item name="android:windowLightNavigationBar">true</item>&ndash;&gt;-->
-
-<!--        &lt;!&ndash; Text &ndash;&gt;-->
-<!--        <item name="android:textColorPrimary">@color/paw_text</item>-->
-
-<!--        &lt;!&ndash; Disable automatic darkening &ndash;&gt;-->
-<!--&lt;!&ndash;        <item name="android:forceDarkAllowed">false</item>&ndash;&gt;-->
-
-<!--    </style>-->
-
-<!--    <style name="Theme.PawFlip" parent="Base.Theme.PawFlip" />-->
-
-<!--</resources>-->
-
-<!--    &lt;!&ndash;<resources xmlns:tools="http://schemas.android.com/tools">&ndash;&gt;-->
-<!--    &lt;!&ndash;    &lt;!&ndash; Base application theme. &ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;    <style name="Base.Theme.PawFlip" parent="Theme.Material3.DayNight.NoActionBar">&ndash;&gt;-->
-<!--    &lt;!&ndash;        &lt;!&ndash; Customize your light theme here. &ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;        &lt;!&ndash; <item name="colorPrimary">@color/my_light_primary</item> &ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;    </style>&ndash;&gt;-->
-
-<!--    &lt;!&ndash;    <style name="Theme.PawFlip" parent="Base.Theme.PawFlip" />&ndash;&gt;-->
-<!--    &lt;!&ndash;</resources>&ndash;&gt;-->

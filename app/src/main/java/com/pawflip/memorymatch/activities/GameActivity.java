@@ -24,6 +24,8 @@ import com.pawflip.memorymatch.models.GameResult;
 import com.pawflip.memorymatch.utils.CardAssets;
 import com.pawflip.memorymatch.utils.Constants;
 import com.pawflip.memorymatch.utils.Helper;
+import com.pawflip.memorymatch.utils.SoundManager;
+import com.pawflip.memorymatch.utils.VibrationManager;
 
 public class GameActivity extends AppCompatActivity {
 
@@ -54,7 +56,7 @@ public class GameActivity extends AppCompatActivity {
     private boolean gamePaused;
     private boolean activityResumed;
     private boolean gameCompleted;
-
+    private SoundManager soundManager;
     private AlertDialog activeDialog;
 
     private final Runnable timerRunnable = new Runnable() {
@@ -100,7 +102,7 @@ public class GameActivity extends AppCompatActivity {
         setContentView(R.layout.activity_game);
 
         Helper.setupWindowInsets(this, R.id.main);
-
+        soundManager = SoundManager.getInstance(this);
         receiveIntentData();
         initializeViews();
         setupClickListeners();
@@ -236,7 +238,8 @@ public class GameActivity extends AppCompatActivity {
             return;
         }
 
-        int firstPosition = gameEngine.getFirstCardIndex();
+        int firstPosition =
+                gameEngine.getFirstCardIndex();
 
         GameEngine.FlipResult result =
                 gameEngine.flipCard(position);
@@ -250,15 +253,34 @@ public class GameActivity extends AppCompatActivity {
         switch (result) {
 
             case FIRST_CARD:
+
+                soundManager.playFlip();
+
+                VibrationManager.cardFlip(this);
+
                 break;
 
             case MATCH:
-                cardAdapter.refreshCard(firstPosition);
+
+                cardAdapter.refreshCard(
+                        firstPosition
+                );
+
+                soundManager.playMatch();
+
+                VibrationManager.match(this);
+
                 break;
 
             case MISMATCH:
 
-                handler.removeCallbacks(mismatchRunnable);
+                soundManager.playMismatch();
+
+                VibrationManager.mismatch(this);
+
+                handler.removeCallbacks(
+                        mismatchRunnable
+                );
 
                 handler.postDelayed(
                         mismatchRunnable,
@@ -269,9 +291,16 @@ public class GameActivity extends AppCompatActivity {
 
             case GAME_COMPLETED:
 
-                cardAdapter.refreshCard(firstPosition);
+                cardAdapter.refreshCard(
+                        firstPosition
+                );
+
+                soundManager.playWin();
+
+                VibrationManager.gameCompleted(this);
 
                 handleGameCompleted();
+
                 break;
 
             default:
@@ -408,17 +437,23 @@ public class GameActivity extends AppCompatActivity {
         stopTimer();
 
         gameCompleted = false;
+
         gamePaused = false;
 
         gameEngine.startNewGame();
 
         cardAdapter.setInteractionEnabled(true);
+
         cardAdapter.refreshCards();
 
         btnPause.setEnabled(true);
 
+        btnRestart.setEnabled(true);
+
         resetTimer();
+
         updateGameStats();
+
         startTimer();
     }
 
@@ -516,7 +551,9 @@ public class GameActivity extends AppCompatActivity {
         stopTimer();
 
         cardAdapter.setInteractionEnabled(false);
+
         btnPause.setEnabled(false);
+
         btnRestart.setEnabled(false);
 
         handler.postDelayed(
@@ -569,6 +606,7 @@ public class GameActivity extends AppCompatActivity {
 
     @Override
     protected void onResume() {
+
         super.onResume();
 
         activityResumed = true;
@@ -589,6 +627,9 @@ public class GameActivity extends AppCompatActivity {
         activityResumed = false;
 
         stopTimer();
+
+        VibrationManager.cancel(this);
+
         resolvePendingMismatch();
 
         super.onPause();
@@ -602,6 +643,7 @@ public class GameActivity extends AppCompatActivity {
         if (activeDialog != null) {
 
             activeDialog.dismiss();
+
             activeDialog = null;
         }
 

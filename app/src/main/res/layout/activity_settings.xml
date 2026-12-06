@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/settingsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paw_background">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.05" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.95" />
+
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_wave_top"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.12"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_wave_bottom"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.12"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/btn_back"
+        style="@style/PawFlip.IconButton"
+        android:contentDescription="@string/back"
+        app:layout_constraintStart_toStartOf="@id/guide_left"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_back" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/settings"
+        android:textColor="@color/paw_heading"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/btn_back"
+        app:layout_constraintEnd_toStartOf="@id/iv_settings"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintTop_toTopOf="@id/btn_back" />
+
+    <ImageView
+        android:id="@+id/iv_settings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:minWidth="48dp"
+        android:minHeight="48dp"
+        android:padding="12dp"
+        android:src="@drawable/ic_settings"
+        app:layout_constraintBottom_toBottomOf="@id/btn_back"
+        app:layout_constraintEnd_toEndOf="@id/guide_right"
+        app:layout_constraintTop_toTopOf="@id/btn_back"
+        app:tint="@color/paw_primary" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/guide_right"
+        app:layout_constraintStart_toStartOf="@id/guide_left"
+        app:layout_constraintTop_toBottomOf="@id/btn_back">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                style="@style/PawFlip.SettingsCard"
+                android:background="@drawable/bg_profile"
+                android:gravity="center_horizontal">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_paw"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintDimensionRatio="H,1:1"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.22"
+                        app:tint="@color/paw_primary" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/tv_player_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:textColor="@color/paw_heading"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/PawFlip.SettingsDescription"
+                    android:gravity="center"
+                    android:text="@string/player_profile"
+                    android:textSize="14sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/input_player_name"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:hint="@string/player_name"
+                    app:boxBackgroundColor="@color/paw_input_background"
+                    app:boxStrokeColor="@color/paw_primary"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="24"
+                    app:startIconDrawable="@drawable/ic_edit"
+                    app:startIconTint="@color/paw_primary">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_player_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionDone"
+                        android:inputType="textPersonName|textCapWords"
+                        android:maxLength="24"
+                        android:maxLines="1"
+                        android:textColor="@color/paw_heading" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_save_name"
+                    style="@style/PawFlip.Button.Primary"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/save_name"
+                    android:textSize="16sp" />
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/PawFlip.SettingsSection"
+                android:text="@string/sound_and_vibration" />
+
+            <LinearLayout style="@style/PawFlip.SettingsCard">
+
+                <LinearLayout style="@style/PawFlip.SettingsRow">
+
+                    <ImageView
+                        style="@style/PawFlip.SettingsIcon"
+                        android:src="@drawable/ic_music" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/PawFlip.SettingsTitle"
+                            android:text="@string/background_music" />
+
+                        <TextView
+                            style="@style/PawFlip.SettingsDescription"
+                            android:text="@string/background_music_description" />
+
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switch_music"
+                        style="@style/PawFlip.SettingsSwitch"
+                        android:contentDescription="@string/background_music" />
+
+                </LinearLayout>
+
+                <View style="@style/PawFlip.SettingsDivider" />
+
+                <LinearLayout style="@style/PawFlip.SettingsRow">
+
+                    <ImageView
+                        style="@style/PawFlip.SettingsIcon"
+                        android:src="@drawable/ic_sound" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/PawFlip.SettingsTitle"
+                            android:text="@string/sound_effects" />
+
+                        <TextView
+                            style="@style/PawFlip.SettingsDescription"
+                            android:text="@string/sound_effects_description" />
+
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switch_sound"
+                        style="@style/PawFlip.SettingsSwitch"
+                        android:contentDescription="@string/sound_effects" />
+
+                </LinearLayout>
+
+                <View style="@style/PawFlip.SettingsDivider" />
+
+                <LinearLayout style="@style/PawFlip.SettingsRow">
+
+                    <ImageView
+                        style="@style/PawFlip.SettingsIcon"
+                        android:src="@drawable/ic_vibration" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/PawFlip.SettingsTitle"
+                            android:text="@string/vibration" />
+
+                        <TextView
+                            style="@style/PawFlip.SettingsDescription"
+                            android:text="@string/vibration_description" />
+
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switch_vibration"
+                        style="@style/PawFlip.SettingsSwitch"
+                        android:contentDescription="@string/vibration" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/PawFlip.SettingsSection"
+                android:text="@string/your_statistics" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    style="@style/PawFlip.ResultStat"
+                    android:layout_marginEnd="5dp">
+
+                    <TextView
+                        style="@style/PawFlip.GameStatLabel"
+                        android:text="@string/games_played" />
+
+                    <TextView
+                        android:id="@+id/tv_total_games"
+                        style="@style/PawFlip.GameStatValue"
+                        android:text="@string/initial_number" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/PawFlip.ResultStat"
+                    android:layout_marginStart="5dp">
+
+                    <TextView
+                        style="@style/PawFlip.GameStatLabel"
+                        android:text="@string/total_play_time" />
+
+                    <TextView
+                        android:id="@+id/tv_total_time"
+                        style="@style/PawFlip.GameStatValue"
+                        android:text="@string/initial_timer" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    style="@style/PawFlip.ResultStat"
+                    android:layout_marginEnd="5dp">
+
+                    <TextView
+                        style="@style/PawFlip.GameStatLabel"
+                        android:text="@string/high_score" />
+
+                    <TextView
+                        android:id="@+id/tv_high_score"
+                        style="@style/PawFlip.GameStatValue"
+                        android:text="@string/initial_number" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/PawFlip.ResultStat"
+                    android:layout_marginStart="5dp">
+
+                    <TextView
+                        style="@style/PawFlip.GameStatLabel"
+                        android:text="@string/saved_games" />
+
+                    <TextView
+                        android:id="@+id/tv_saved_games"
+                        style="@style/PawFlip.GameStatValue"
+                        android:text="@string/initial_number" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/PawFlip.SettingsSection"
+                android:text="@string/data_management" />
+
+            <LinearLayout style="@style/PawFlip.SettingsCard">
+
+                <LinearLayout
+                    android:id="@+id/btn_reset_statistics"
+                    style="@style/PawFlip.SettingsRow"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+
+                    <ImageView
+                        style="@style/PawFlip.SettingsIcon"
+                        android:src="@drawable/ic_delete" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/PawFlip.SettingsTitle"
+                            android:text="@string/reset_statistics"
+                            android:textColor="@color/paw_danger" />
+
+                        <TextView
+                            style="@style/PawFlip.SettingsDescription"
+                            android:text="@string/reset_statistics_description" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <View style="@style/PawFlip.SettingsDivider" />
+
+                <LinearLayout
+                    android:id="@+id/btn_restore_defaults"
+                    style="@style/PawFlip.SettingsRow"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+
+                    <ImageView
+                        style="@style/PawFlip.SettingsIcon"
+                        android:src="@drawable/ic_reset" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/PawFlip.SettingsTitle"
+                            android:text="@string/restore_defaults" />
+
+                        <TextView
+                            style="@style/PawFlip.SettingsDescription"
+                            android:text="@string/restore_defaults_description" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_app_version"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:gravity="center"
+                android:textColor="@color/paw_subtitle"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="@string/tagline"
+                android:textColor="@color/paw_subtitle"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

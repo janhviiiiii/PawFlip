@@ -43,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
                 Helper.goTo(this, LevelSelectionActivity.class));
 
         btnSettings.setOnClickListener(v ->
-                Helper.showToast(this, R.string.settings)
+                Helper.goTo(this, SettingsActivity.class)
         );
 
         btnLeaderboard.setOnClickListener(v ->

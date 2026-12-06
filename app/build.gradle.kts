@@ -42,4 +42,5 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     implementation(libs.recyclerview)
     implementation(libs.gson)
+    implementation(libs.lifecycle.process)
 }

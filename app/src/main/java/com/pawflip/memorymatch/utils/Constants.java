@@ -39,4 +39,17 @@ public final class Constants {
     public static final String TAG_GAME = "PawFlip_Game";
     public static final String TAG_NETWORK = "PawFlip_Network";
     public static final String TAG_DATABASE = "PawFlip_Database";
+
+    // Settings
+    public static final long VIBRATION_FLIP = 20L;
+
+    public static final long VIBRATION_MATCH = 50L;
+
+    public static final long VIBRATION_MISMATCH = 100L;
+
+    public static final long VIBRATION_PREVIEW = 40L;
+
+    public static final float BACKGROUND_MUSIC_VOLUME = 0.25f;
+
+    public static final float SOUND_EFFECT_VOLUME = 0.70f;
 }

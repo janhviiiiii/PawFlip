@@ -110,5 +110,46 @@
     <string name="leaderboard_details">%1$d moves • %2$s</string>
     <string name="leaderboard_accuracy">%1$.1f%% accuracy</string>
     <string name="leaderboard_stars">%1$s</string>
-    
+
+    <string name="player_profile">Local Player Profile</string>
+    <string name="player_name">Player Name</string>
+    <string name="enter_player_name">Enter your name</string>
+    <string name="save_name">Save Name</string>
+    <string name="name_saved">Player name saved</string>
+    <string name="invalid_player_name">Please enter a valid name</string>
+
+    <string name="sound_and_vibration">Sound &amp; Vibration</string>
+    <string name="background_music">Background Music</string>
+    <string name="background_music_description">Play music while gaming</string>
+    <string name="sound_effects">Sound Effects</string>
+    <string name="sound_effects_description">Card flip and match sounds</string>
+    <string name="vibration">Vibration</string>
+    <string name="vibration_description">Haptic feedback during gameplay</string>
+
+    <string name="appearance">Appearance</string>
+    <string name="app_theme">App Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+
+    <string name="your_statistics">Your Statistics</string>
+    <string name="total_play_time">Total Play Time</string>
+    <string name="high_score">High Score</string>
+    <string name="saved_games">Saved Games</string>
+
+    <string name="data_management">Data Management</string>
+    <string name="reset_statistics">Reset Game Statistics</string>
+    <string name="reset_statistics_description">Delete game history, scores and rankings</string>
+    <string name="reset_statistics_confirmation">This will permanently delete your saved games, leaderboard records, high scores and game statistics. Continue?</string>
+    <string name="statistics_reset">Game statistics reset successfully</string>
+
+    <string name="restore_defaults">Restore Default Settings</string>
+    <string name="restore_defaults_description">Restore music, sound and vibration preferences</string>
+    <string name="restore_defaults_confirmation">Restore music, sound and vibration to their default values? Your player name and game records will not be deleted.</string>
+    <string name="settings_restored">Default settings restored</string>
+
+    <string name="reset">Reset</string>
+    <string name="restore">Restore</string>
+    <string name="app_version">PawFlip • Version %1$s</string>
+    <string name="audio_assets_pending">Audio files will be available in a future update</string>
 </resources>

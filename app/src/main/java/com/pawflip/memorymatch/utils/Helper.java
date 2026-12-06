@@ -17,6 +17,12 @@ import java.io.Serializable;
 import java.util.Locale;
 import java.text.DateFormat;
 import java.util.Date;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
+
 public final class Helper {
 
     // Prevent unnecessary object creation
@@ -420,5 +426,49 @@ public final class Helper {
         return result.toString();
     }
 
+    public static void hideKeyboard(Activity activity) {
+
+        View focusedView = activity.getCurrentFocus();
+
+        if (focusedView == null) {
+            return;
+        }
+
+        InputMethodManager inputMethodManager =
+                (InputMethodManager) activity.getSystemService(
+                        Context.INPUT_METHOD_SERVICE
+                );
+
+        if (inputMethodManager != null) {
+
+            inputMethodManager.hideSoftInputFromWindow(
+                    focusedView.getWindowToken(),
+                    0
+            );
+        }
+
+        focusedView.clearFocus();
+    }
+
+    public static String getAppVersion(Context context) {
+
+        try {
+
+            PackageInfo packageInfo =
+                    context.getPackageManager()
+                            .getPackageInfo(
+                                    context.getPackageName(),
+                                    0
+                            );
+
+            return packageInfo.versionName != null
+                    ? packageInfo.versionName
+                    : "Unknown";
+
+        } catch (PackageManager.NameNotFoundException e) {
+
+            return "Unknown";
+        }
+    }
 
 }
