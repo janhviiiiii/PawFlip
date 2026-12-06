@@ -36,7 +36,7 @@ PawFlip challenges players to discover matching animal cards while improving mem
 | :--- | :---: | :---: | :---: | :---: |
 | 🟢 Easy | 3 × 4 | 12 | 6 | 600 |
 | 🔵 Medium | 4 × 4 | 16 | 8 | 800 |
-| 🩷 Hard | 4 × 5 | 20 | 10 | 1000 |
+| 🔴 Hard | 4 × 5 | 20 | 10 | 1000 |
 
 ## How to Play
 
