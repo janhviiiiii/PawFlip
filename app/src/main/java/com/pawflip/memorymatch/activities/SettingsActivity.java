@@ -82,64 +82,21 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void initializeViews() {
-
         btnBack = findViewById(R.id.btn_back);
-
-        tvPlayerName = findViewById(
-                R.id.tv_player_name
-        );
-
-        inputPlayerName = findViewById(
-                R.id.input_player_name
-        );
-
-        etPlayerName = findViewById(
-                R.id.et_player_name
-        );
-
-        btnSaveName = findViewById(
-                R.id.btn_save_name
-        );
-
-        switchMusic = findViewById(
-                R.id.switch_music
-        );
-
-        switchSound = findViewById(
-                R.id.switch_sound
-        );
-
-        switchVibration = findViewById(
-                R.id.switch_vibration
-        );
-
-        tvTotalGames = findViewById(
-                R.id.tv_total_games
-        );
-
-        tvTotalTime = findViewById(
-                R.id.tv_total_time
-        );
-
-        tvHighScore = findViewById(
-                R.id.tv_high_score
-        );
-
-        tvSavedGames = findViewById(
-                R.id.tv_saved_games
-        );
-
-        btnResetStatistics = findViewById(
-                R.id.btn_reset_statistics
-        );
-
-        btnRestoreDefaults = findViewById(
-                R.id.btn_restore_defaults
-        );
-
-        tvAppVersion = findViewById(
-                R.id.tv_app_version
-        );
+        tvPlayerName = findViewById(R.id.tv_player_name);
+        inputPlayerName = findViewById(R.id.input_player_name);
+        etPlayerName = findViewById(R.id.et_player_name);
+        btnSaveName = findViewById(R.id.btn_save_name);
+        switchMusic = findViewById(R.id.switch_music);
+        switchSound = findViewById(R.id.switch_sound);
+        switchVibration = findViewById(R.id.switch_vibration);
+        tvTotalGames = findViewById(R.id.tv_total_games);
+        tvTotalTime = findViewById(R.id.tv_total_time);
+        tvHighScore = findViewById(R.id.tv_high_score);
+        tvSavedGames = findViewById(R.id.tv_saved_games);
+        btnResetStatistics = findViewById(R.id.btn_reset_statistics);
+        btnRestoreDefaults = findViewById(R.id.btn_restore_defaults);
+        tvAppVersion = findViewById(R.id.tv_app_version);
     }
 
     private void setupSwitchColors() {
@@ -214,24 +171,14 @@ public class SettingsActivity extends AppCompatActivity {
 
         loadingSettings = true;
 
-        String playerName =
-                sharedPref.getPlayerName();
+        String playerName = sharedPref.getPlayerName();
 
         tvPlayerName.setText(playerName);
-
         etPlayerName.setText(playerName);
 
-        switchMusic.setChecked(
-                sharedPref.isMusicEnabled()
-        );
-
-        switchSound.setChecked(
-                sharedPref.isSoundEnabled()
-        );
-
-        switchVibration.setChecked(
-                sharedPref.isVibrationEnabled()
-        );
+        switchMusic.setChecked(sharedPref.isMusicEnabled());
+        switchSound.setChecked(sharedPref.isSoundEnabled());
+        switchVibration.setChecked(sharedPref.isVibrationEnabled());
 
         updateStatistics();
 
@@ -241,9 +188,7 @@ public class SettingsActivity extends AppCompatActivity {
     private void setupClickListeners() {
 
         btnBack.setOnClickListener(v -> {
-
             Helper.hideKeyboard(this);
-
             Helper.goBack(this);
         });
 
@@ -254,14 +199,10 @@ public class SettingsActivity extends AppCompatActivity {
         etPlayerName.setOnEditorActionListener(
                 (view, actionId, event) -> {
 
-                    if (actionId
-                            == EditorInfo.IME_ACTION_DONE) {
-
+                    if (actionId == EditorInfo.IME_ACTION_DONE) {
                         savePlayerName();
-
                         return true;
                     }
-
                     return false;
                 }
         );
@@ -364,69 +305,30 @@ public class SettingsActivity extends AppCompatActivity {
         inputPlayerName.setError(null);
 
         sharedPref.setPlayerName(playerName);
-
-        tvPlayerName.setText(
-                sharedPref.getPlayerName()
-        );
-
-        etPlayerName.setText(
-                sharedPref.getPlayerName()
-        );
-
+        tvPlayerName.setText(sharedPref.getPlayerName());
+        etPlayerName.setText(sharedPref.getPlayerName());
         Helper.hideKeyboard(this);
-
         soundManager.playClick();
 
-        Helper.showToast(
-                this,
-                R.string.name_saved
-        );
+        Helper.showToast(this, R.string.name_saved);
     }
 
     private void updateStatistics() {
-
-        tvTotalGames.setText(
-                String.valueOf(
-                        sharedPref.getTotalGamesPlayed()
-                )
-        );
-
-        tvTotalTime.setText(
-                Helper.formatTime(
-                        sharedPref.getTotalPlayTime()
-                )
-        );
-
-        tvHighScore.setText(
-                String.valueOf(
-                        sharedPref.getHighScore()
-                )
-        );
-
-        tvSavedGames.setText(
-                String.valueOf(
-                        sharedPref.getHistoryCount()
-                )
+        tvTotalGames.setText(String.valueOf(sharedPref.getTotalGamesPlayed()));
+        tvTotalTime.setText(Helper.formatTime(sharedPref.getTotalPlayTime()));
+        tvHighScore.setText(String.valueOf(sharedPref.getHighScore()));
+        tvSavedGames.setText(String.valueOf(sharedPref.getHistoryCount())
         );
     }
 
     private void showResetStatisticsDialog() {
 
         new AlertDialog.Builder(this)
-
-                .setTitle(
-                        R.string.reset_statistics
-                )
-
-                .setMessage(
-                        R.string.reset_statistics_confirmation
-                )
-
+                .setTitle(R.string.reset_statistics).setMessage(R.string.reset_statistics_confirmation)
                 .setNegativeButton(
                         R.string.cancel,
                         null
                 )
-
                 .setPositiveButton(
                         R.string.reset,
                         (dialog, which) ->
@@ -442,46 +344,32 @@ public class SettingsActivity extends AppCompatActivity {
 
         updateStatistics();
 
-        Helper.showToast(
-                this,
-                R.string.statistics_reset
-        );
+        Helper.showToast(this, R.string.statistics_reset);
     }
 
     private void showRestoreDefaultsDialog() {
 
         new AlertDialog.Builder(this)
-
-                .setTitle(
-                        R.string.restore_defaults
-                )
-
-                .setMessage(
-                        R.string.restore_defaults_confirmation
-                )
-
+                .setTitle(R.string.restore_defaults)
+                .setMessage(R.string.restore_defaults_confirmation)
                 .setNegativeButton(
                         R.string.cancel,
                         null
                 )
-
                 .setPositiveButton(
                         R.string.restore,
                         (dialog, which) ->
                                 restoreDefaultSettings()
                 )
-
                 .show();
     }
 
     private void restoreDefaultSettings() {
 
         sharedPref.resetSettings();
-
         soundManager.updateMusicPreference();
 
         if (!sharedPref.isVibrationEnabled()) {
-
             VibrationManager.cancel(this);
         }
 
@@ -494,20 +382,15 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void displayAppVersion() {
-
-        tvAppVersion.setText(
-                getString(
-                        R.string.app_version,
-                        Helper.getAppVersion(this)
-                )
-        );
+        tvAppVersion.setText(getString(
+                R.string.app_version,
+                Helper.getAppVersion(this)
+        ));
     }
 
     @Override
     protected void onResume() {
-
         super.onResume();
-
         updateStatistics();
     }
 }
