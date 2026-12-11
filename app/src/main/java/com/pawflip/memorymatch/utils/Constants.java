@@ -17,6 +17,10 @@ public final class Constants {
     public static final String EXTRA_TIME = PREFIX + "TIME";
     public static final String EXTRA_PLAYER_NAME = PREFIX + "PLAYER_NAME";
     public static final String EXTRA_IS_WIN = PREFIX + "IS_WIN";
+    public static final String EXTRA_OPENED_FROM_SPLASH = PREFIX + "OPENED_FROM_SPLASH";
+
+    // Online leaderboard
+    public static final int GLOBAL_LEADERBOARD_LIMIT = 10;
 
     // Game configuration
 

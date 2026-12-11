@@ -188,4 +188,60 @@
     <string name="exit_app_title">Exit PawFlip?</string>
     <string name="exit_app_message">Are you sure you want to exit the game?</string>
     <string name="exit_app">Exit</string>
+
+    <!-- Online account -->
+    <string name="auth_login_title">Welcome Back!</string>
+    <string name="auth_register_title">Create Account</string>
+    <string name="auth_login_subtitle">Log in to save your scores online and join the global leaderboard.</string>
+    <string name="auth_register_subtitle">Sign up to save your scores online and compete with other players.</string>
+    <string name="username">Username</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="login">Log In</string>
+    <string name="register">Register</string>
+    <string name="logout">Log Out</string>
+    <string name="auth_switch_to_register">New here? Create an account</string>
+    <string name="auth_switch_to_login">Already have an account? Log in</string>
+    <string name="continue_as_guest">Continue as Guest</string>
+    <string name="auth_guest_note">Guests can play offline. Scores stay on this device only.</string>
+    <string name="error_username_invalid">Use 3–24 letters, digits, dots, underscores or hyphens</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_password_short">Password must be at least 8 characters</string>
+    <string name="error_password_required">Enter your password</string>
+    <string name="welcome_player">Welcome, %1$s!</string>
+    <string name="registration_complete">Account created! Logging you in…</string>
+
+    <string name="account_signed_in_as">Signed in as %1$s</string>
+    <string name="account_guest">Playing as Guest</string>
+    <string name="account_guest_description">Log in to back up your scores online and appear on the global leaderboard.</string>
+    <string name="account_login_register">Log In / Register</string>
+    <string name="account_pending_uploads">%1$d game(s) waiting to upload</string>
+    <string name="account_all_synced">All games are saved online</string>
+    <string name="logout_confirmation">Log out of %1$s? Your games stay on this device and you can keep playing as a guest.</string>
+    <string name="logged_out">Logged out</string>
+    <string name="online_player_profile">Online Player Profile</string>
+    <string name="name_saved_online">Username updated</string>
+    <string name="reset_statistics_online_confirmation">This will permanently delete your saved games, leaderboard records and high scores on this device AND in your online account. Continue?</string>
+    <string name="statistics_reset_online">Game statistics reset on this device and online</string>
+
+    <string name="score_uploaded">Score saved to your online account</string>
+    <string name="score_upload_pending">You are offline. Your score will upload automatically later.</string>
+
+    <string name="leaderboard_mode_mine">My Scores</string>
+    <string name="leaderboard_mode_global">Global</string>
+    <string name="global_leaderboard">Global Leaderboard</string>
+    <string name="global_leaderboard_subtitle">The best player scores worldwide!</string>
+    <string name="top_players">Top 10 Players</string>
+    <string name="online_leaderboard">Online Leaderboard • Best game per player</string>
+    <string name="no_global_records">No Online Scores Yet!</string>
+    <string name="no_global_records_message">Log in and complete a game in this difficulty to be the first on the global leaderboard.</string>
+    <string name="leaderboard_offline_title">Can\'t Reach the Server</string>
+    <string name="retry">Retry</string>
+    <string name="leaderboard_you">%1$s (You)</string>
+    <string name="loading">Loading…</string>
+
+    <string name="error_local_network_permission">PawFlip needs permission to reach the game server on your local network. Allow it when asked, or enable it for PawFlip in system Settings → Apps → Permissions.</string>
+    <string name="error_no_connection">Cannot reach the PawFlip server. Check your internet connection and try again.</string>
+    <string name="error_server">The server had a problem. Please try again later.</string>
+    <string name="error_unexpected">Something went wrong. Please try again.</string>
 </resources>

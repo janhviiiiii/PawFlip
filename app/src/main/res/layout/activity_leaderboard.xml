@@ -118,6 +118,7 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
+                android:id="@+id/tv_board_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
@@ -128,6 +129,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tv_board_subtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
@@ -136,10 +138,32 @@
                 android:textColor="@color/paw_subtitle"
                 android:textSize="14sp" />
 
+            <!-- Local / online leaderboard -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_mode_mine"
+                    style="@style/PawFlip.FilterButton"
+                    android:layout_marginEnd="4dp"
+                    android:text="@string/leaderboard_mode_mine" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_mode_global"
+                    style="@style/PawFlip.FilterButton"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/leaderboard_mode_global" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
                 android:orientation="horizontal"
                 android:baselineAligned="false">
 
@@ -164,6 +188,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/layout_stats"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -215,6 +240,16 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
+            <ProgressBar
+                android:id="@+id/progress_leaderboard"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="24dp"
+                android:contentDescription="@string/loading"
+                android:indeterminateTint="@color/paw_primary"
+                android:visibility="gone" />
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_leaderboard"
                 android:layout_width="match_parent"
@@ -240,6 +275,7 @@
                     app:tint="@color/paw_outline" />
 
                 <TextView
+                    android:id="@+id/tv_empty_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -250,6 +286,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tv_empty_message"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -269,6 +306,7 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/tv_board_footer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"

@@ -11,6 +11,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.pawflip.memorymatch.R;
+import com.pawflip.memorymatch.network.SessionManager;
 import com.pawflip.memorymatch.utils.Constants;
 import com.pawflip.memorymatch.utils.Helper;
 
@@ -114,11 +115,26 @@ public class SplashActivity extends AppCompatActivity {
 
         navigationStarted = true;
 
-        Helper.goTo(
-                this,
-                MainActivity.class,
-                true
-        );
+        // First launch: offer login/registration (or "Continue as Guest")
+        if (SessionManager.getInstance(this).hasChosenPlayMode()) {
+
+            Helper.goTo(
+                    this,
+                    MainActivity.class,
+                    true
+            );
+
+        } else {
+
+            Helper.goTo(
+                    this,
+                    AuthActivity.class,
+                    Constants.EXTRA_OPENED_FROM_SPLASH,
+                    true
+            );
+
+            finish();
+        }
     }
 
     @Override

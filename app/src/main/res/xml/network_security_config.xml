@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The PawFlip API runs on a local development server over plain HTTP
+    (emulator: 10.0.2.2, real phone: the PC's LAN address), so cleartext
+    traffic is allowed. Switch the server to HTTPS and set this to false
+    before publishing the app.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

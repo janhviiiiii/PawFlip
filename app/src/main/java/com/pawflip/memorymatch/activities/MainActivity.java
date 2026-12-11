@@ -8,6 +8,7 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.pawflip.memorymatch.R;
+import com.pawflip.memorymatch.network.GameSyncManager;
 import com.pawflip.memorymatch.utils.Helper;
 
 public class MainActivity extends AppCompatActivity {
@@ -70,5 +71,18 @@ public class MainActivity extends AppCompatActivity {
         btnAbout.setOnClickListener(
                 view -> Helper.goTo(this, AboutActivity.class)
         );
+    }
+
+    @Override
+    protected void onResume() {
+
+        super.onResume();
+
+        // Retry uploads that were queued while offline
+        GameSyncManager syncManager = GameSyncManager.getInstance(this);
+
+        if (syncManager.getPendingCount() > 0) {
+            syncManager.syncPending(null);
+        }
     }
 }

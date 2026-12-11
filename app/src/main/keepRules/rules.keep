@@ -10,3 +10,9 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+# Gson reads and writes these classes by field name (API JSON and saved games).
+# Keep their fields and generic signatures so names are never obfuscated.
+-keepattributes Signature, *Annotation*
+-keep class com.pawflip.memorymatch.network.model.** { *; }
+-keep class com.pawflip.memorymatch.models.** { *; }
+-keep class com.pawflip.memorymatch.network.GameSyncManager$PendingGame { *; }

@@ -1,6 +1,24 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
 }
+
+// PawFlip API address. Override per machine in local.properties (not committed):
+//   pawflip.apiBaseUrl=http://192.168.1.5:8081/api/
+// Default 10.0.2.2 is the host PC as seen from the Android emulator.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
+val apiBaseUrl: String = (localProperties.getProperty("pawflip.apiBaseUrl")
+    ?: providers.gradleProperty("pawflip.apiBaseUrl").orNull
+    ?: "http://192.168.0.102:8081/api/")
+    .trim()
+    .let { if (it.endsWith("/")) it else "$it/" }
 
 android {
     namespace = "com.pawflip.memorymatch"
@@ -16,6 +34,12 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
@@ -43,4 +67,8 @@ dependencies {
     implementation(libs.recyclerview)
     implementation(libs.gson)
     implementation(libs.lifecycle.process)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging)
 }

@@ -1,5 +1,6 @@
 package com.pawflip.memorymatch.activities;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -13,6 +14,8 @@ import androidx.core.content.ContextCompat;
 
 import com.pawflip.memorymatch.R;
 import com.pawflip.memorymatch.models.GameResult;
+import com.pawflip.memorymatch.network.GameSyncManager;
+import com.pawflip.memorymatch.network.SessionManager;
 import com.pawflip.memorymatch.utils.Constants;
 import com.pawflip.memorymatch.utils.Helper;
 import com.pawflip.memorymatch.utils.SharedPref;
@@ -68,6 +71,11 @@ public class ResultActivity extends AppCompatActivity {
         setupClickListeners();
         displayResult();
         saveGameResult();
+
+        // Upload only once, not again after a screen rotation
+        if (savedInstanceState == null) {
+            uploadGameResult();
+        }
     }
 
     private void receiveIntentData() {
@@ -267,6 +275,31 @@ public class ResultActivity extends AppCompatActivity {
     private void saveGameResult() {
 
         sharedPref.saveResult(gameResult);
+    }
+
+    private void uploadGameResult() {
+
+        if (!SessionManager.getInstance(this).isLoggedIn()) {
+            return;
+        }
+
+        GameSyncManager syncManager = GameSyncManager.getInstance(this);
+
+        syncManager.enqueue(gameResult);
+
+        Context appContext = getApplicationContext();
+
+        syncManager.syncPending((uploaded, remaining, stoppedOffline) -> {
+
+            if (stoppedOffline && remaining > 0) {
+                Helper.showLongToast(
+                        appContext,
+                        appContext.getString(R.string.score_upload_pending)
+                );
+            } else if (uploaded > 0) {
+                Helper.showToast(appContext, R.string.score_uploaded);
+            }
+        });
     }
 
     private void playAgain() {

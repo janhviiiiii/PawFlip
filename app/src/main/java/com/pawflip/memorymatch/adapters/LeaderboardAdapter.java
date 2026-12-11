@@ -11,7 +11,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.pawflip.memorymatch.R;
-import com.pawflip.memorymatch.models.GameResult;
 import com.pawflip.memorymatch.utils.Helper;
 
 import java.util.ArrayList;
@@ -21,18 +20,18 @@ public class LeaderboardAdapter extends
         RecyclerView.Adapter<
                 LeaderboardAdapter.LeaderboardViewHolder> {
 
-    private final List<GameResult> results =
+    private final List<LeaderboardItem> items =
             new ArrayList<>();
 
     public LeaderboardAdapter() {
     }
 
-    public void submitResults(List<GameResult> newResults) {
+    public void submitItems(List<LeaderboardItem> newItems) {
 
-        results.clear();
+        items.clear();
 
-        if (newResults != null) {
-            results.addAll(newResults);
+        if (newItems != null) {
+            items.addAll(newItems);
         }
 
         notifyDataSetChanged();
@@ -62,15 +61,12 @@ public class LeaderboardAdapter extends
             int position
     ) {
 
-        holder.bind(
-                results.get(position),
-                position + 1
-        );
+        holder.bind(items.get(position));
     }
 
     @Override
     public int getItemCount() {
-        return results.size();
+        return items.size();
     }
 
     public static class LeaderboardViewHolder extends
@@ -105,12 +101,11 @@ public class LeaderboardAdapter extends
             tvScore = itemView.findViewById(R.id.tv_attempt_score);
         }
 
-        public void bind(
-                GameResult result,
-                int rank
-        ) {
+        public void bind(LeaderboardItem item) {
 
             Context context = itemView.getContext();
+
+            int rank = item.getRank();
 
             tvRank.setText(
                     context.getString(
@@ -126,36 +121,36 @@ public class LeaderboardAdapter extends
                     )
             );
 
-            tvTitle.setText(
-                    rank == 1
-                            ? R.string.best_performance
-                            : R.string.game_attempt
-            );
+            tvTitle.setText(item.getTitle());
 
             tvScore.setText(
-                    String.valueOf(result.getScore())
+                    String.valueOf(item.getScore())
             );
 
             tvDetails.setText(
                     context.getString(
                             R.string.leaderboard_details,
-                            result.getMoves(),
-                            Helper.formatTime(result.getElapsedSeconds())
+                            item.getMoves(),
+                            Helper.formatTime(item.getElapsedSeconds())
                     )
             );
 
             tvAccuracy.setText(
-                    context.getString(R.string.leaderboard_accuracy, result.getAccuracy())
+                    context.getString(R.string.leaderboard_accuracy, item.getAccuracy())
             );
 
-            tvStars.setText(Helper.formatStars(result.getStars()));
+            tvStars.setText(Helper.formatStars(item.getStars()));
 
             tvStars.setContentDescription(
-                    context.getString(R.string.star_rating, result.getStars())
+                    context.getString(R.string.star_rating, item.getStars())
             );
 
-            tvDate.setText(Helper.formatDate(result.getPlayedAt())
-            );
+            if (item.getPlayedAt() > 0) {
+                tvDate.setVisibility(View.VISIBLE);
+                tvDate.setText(Helper.formatDate(item.getPlayedAt()));
+            } else {
+                tvDate.setVisibility(View.GONE);
+            }
 
             displayRank(rank);
         }
