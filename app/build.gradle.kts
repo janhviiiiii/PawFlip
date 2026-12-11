@@ -44,9 +44,11 @@ android {
 
     buildTypes {
         release {
+            // Off: optimizing only kotlin/androidx renamed Kotlin classes that
+            // OkHttp (outside the scope) subclasses -> IllegalAccessError at
+            // runtime. The app also has no keep rules for its Gson models.
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = false
             }
         }
     }
