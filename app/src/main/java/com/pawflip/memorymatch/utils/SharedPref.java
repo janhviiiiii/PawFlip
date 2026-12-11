@@ -9,6 +9,7 @@ import com.google.gson.reflect.TypeToken;
 import com.pawflip.memorymatch.algorithms.LeaderboardSorter;
 import com.pawflip.memorymatch.models.Difficulty;
 import com.pawflip.memorymatch.models.GameResult;
+import com.pawflip.memorymatch.network.SessionManager;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -19,6 +20,7 @@ public final class SharedPref {
     private static SharedPref instance;
 
     private final SharedPreferences preferences;
+    private final SessionManager session;
     private final Gson gson;
 
     // Preference file
@@ -82,9 +84,26 @@ public final class SharedPref {
                         Context.MODE_PRIVATE
                 );
 
+        session = SessionManager.getInstance(context);
+
         gson = new Gson();
 
         initializeLeaderboard();
+    }
+
+    /**
+     * Scores and statistics belong to whoever is playing: a logged-in
+     * account gets its own keys ("player_7_high_score"), so accounts
+     * sharing a phone never see each other's games. Guests use the
+     * plain keys. Settings (music, theme, ...) stay device-wide.
+     */
+    private String k(String key) {
+
+        int playerId = session.getPlayerId();
+
+        return playerId >= 0
+                ? "player_" + playerId + "_" + key
+                : key;
     }
 
     private void initializeLeaderboard() {
@@ -161,12 +180,12 @@ public final class SharedPref {
         }
 
         editor.putInt(
-                KEY_HIGH_SCORE,
+                k(KEY_HIGH_SCORE),
                 overallHighScore
         );
 
         editor.putInt(
-                KEY_TOTAL_GAMES,
+                k(KEY_TOTAL_GAMES),
                 Math.max(
                         getTotalGamesPlayed(),
                         history.size()
@@ -174,7 +193,7 @@ public final class SharedPref {
         );
 
         editor.putLong(
-                KEY_TOTAL_PLAY_TIME,
+                k(KEY_TOTAL_PLAY_TIME),
                 Math.max(
                         getTotalPlayTime(),
                         totalPlayTime
@@ -230,13 +249,13 @@ public final class SharedPref {
         switch (difficulty) {
 
             case EASY:
-                return KEY_TOP_RESULTS_EASY;
+                return k(KEY_TOP_RESULTS_EASY);
 
             case MEDIUM:
-                return KEY_TOP_RESULTS_MEDIUM;
+                return k(KEY_TOP_RESULTS_MEDIUM);
 
             case HARD:
-                return KEY_TOP_RESULTS_HARD;
+                return k(KEY_TOP_RESULTS_HARD);
 
             default:
                 throw new IllegalArgumentException(
@@ -250,13 +269,13 @@ public final class SharedPref {
         switch (difficulty) {
 
             case EASY:
-                return KEY_TOTAL_GAMES_EASY;
+                return k(KEY_TOTAL_GAMES_EASY);
 
             case MEDIUM:
-                return KEY_TOTAL_GAMES_MEDIUM;
+                return k(KEY_TOTAL_GAMES_MEDIUM);
 
             case HARD:
-                return KEY_TOTAL_GAMES_HARD;
+                return k(KEY_TOTAL_GAMES_HARD);
 
             default:
                 throw new IllegalArgumentException(
@@ -512,7 +531,7 @@ public final class SharedPref {
 
         preferences.edit()
                 .putString(
-                        KEY_GAME_HISTORY,
+                        k(KEY_GAME_HISTORY),
                         gson.toJson(history)
                 )
                 .putString(
@@ -520,7 +539,7 @@ public final class SharedPref {
                         gson.toJson(topResults)
                 )
                 .putInt(
-                        KEY_HIGH_SCORE,
+                        k(KEY_HIGH_SCORE),
                         overallHighScore
                 )
                 .putInt(
@@ -528,7 +547,7 @@ public final class SharedPref {
                         difficultyHighScore
                 )
                 .putInt(
-                        KEY_TOTAL_GAMES,
+                        k(KEY_TOTAL_GAMES),
                         getTotalGamesPlayed() + 1
                 )
                 .putInt(
@@ -536,7 +555,7 @@ public final class SharedPref {
                         getTotalGamesPlayed(difficulty) + 1
                 )
                 .putLong(
-                        KEY_TOTAL_PLAY_TIME,
+                        k(KEY_TOTAL_PLAY_TIME),
                         getTotalPlayTime()
                                 + result.getElapsedSeconds()
                 )
@@ -546,7 +565,7 @@ public final class SharedPref {
     public List<GameResult> getAllResults() {
 
         List<GameResult> history = getObject(
-                KEY_GAME_HISTORY,
+                k(KEY_GAME_HISTORY),
                 HISTORY_TYPE
         );
 
@@ -590,7 +609,7 @@ public final class SharedPref {
     public int getHighScore() {
 
         return getInt(
-                KEY_HIGH_SCORE,
+                k(KEY_HIGH_SCORE),
                 DEFAULT_HIGH_SCORE
         );
     }
@@ -610,13 +629,13 @@ public final class SharedPref {
         switch (difficulty) {
 
             case EASY:
-                return KEY_HIGH_SCORE_EASY;
+                return k(KEY_HIGH_SCORE_EASY);
 
             case MEDIUM:
-                return KEY_HIGH_SCORE_MEDIUM;
+                return k(KEY_HIGH_SCORE_MEDIUM);
 
             case HARD:
-                return KEY_HIGH_SCORE_HARD;
+                return k(KEY_HIGH_SCORE_HARD);
 
             default:
                 throw new IllegalArgumentException(
@@ -630,7 +649,7 @@ public final class SharedPref {
     public int getTotalGamesPlayed() {
 
         return getInt(
-                KEY_TOTAL_GAMES,
+                k(KEY_TOTAL_GAMES),
                 DEFAULT_TOTAL_GAMES
         );
     }
@@ -638,7 +657,7 @@ public final class SharedPref {
     public long getTotalPlayTime() {
 
         return getLong(
-                KEY_TOTAL_PLAY_TIME,
+                k(KEY_TOTAL_PLAY_TIME),
                 DEFAULT_TOTAL_PLAY_TIME
         );
     }
@@ -646,25 +665,25 @@ public final class SharedPref {
     // Reset operations
 
     public synchronized void clearHistory() {
-        remove(KEY_GAME_HISTORY);
+        remove(k(KEY_GAME_HISTORY));
     }
 
     public synchronized void resetStatistics() {
 
         preferences.edit()
-                .remove(KEY_GAME_HISTORY)
-                .remove(KEY_HIGH_SCORE)
-                .remove(KEY_HIGH_SCORE_EASY)
-                .remove(KEY_HIGH_SCORE_MEDIUM)
-                .remove(KEY_HIGH_SCORE_HARD)
-                .remove(KEY_TOTAL_GAMES)
-                .remove(KEY_TOTAL_PLAY_TIME)
-                .remove(KEY_TOP_RESULTS_EASY)
-                .remove(KEY_TOP_RESULTS_MEDIUM)
-                .remove(KEY_TOP_RESULTS_HARD)
-                .remove(KEY_TOTAL_GAMES_EASY)
-                .remove(KEY_TOTAL_GAMES_MEDIUM)
-                .remove(KEY_TOTAL_GAMES_HARD)
+                .remove(k(KEY_GAME_HISTORY))
+                .remove(k(KEY_HIGH_SCORE))
+                .remove(k(KEY_HIGH_SCORE_EASY))
+                .remove(k(KEY_HIGH_SCORE_MEDIUM))
+                .remove(k(KEY_HIGH_SCORE_HARD))
+                .remove(k(KEY_TOTAL_GAMES))
+                .remove(k(KEY_TOTAL_PLAY_TIME))
+                .remove(k(KEY_TOP_RESULTS_EASY))
+                .remove(k(KEY_TOP_RESULTS_MEDIUM))
+                .remove(k(KEY_TOP_RESULTS_HARD))
+                .remove(k(KEY_TOTAL_GAMES_EASY))
+                .remove(k(KEY_TOTAL_GAMES_MEDIUM))
+                .remove(k(KEY_TOTAL_GAMES_HARD))
                 .apply();
     }
 
