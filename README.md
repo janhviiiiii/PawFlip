@@ -7,15 +7,17 @@
 ![Java](https://img.shields.io/badge/Java-Android-6841B5?style=for-the-badge)
 ![Android](https://img.shields.io/badge/Android-API%2024%2B-9670DD?style=for-the-badge)
 ![XML](https://img.shields.io/badge/UI-XML-A585E8?style=for-the-badge)
-![Offline](https://img.shields.io/badge/Mode-Offline-6841B5?style=for-the-badge)
+![Mode](https://img.shields.io/badge/Mode-Offline%20%2B%20Online-6841B5?style=for-the-badge)
+![Retrofit](https://img.shields.io/badge/Networking-Retrofit%202-9670DD?style=for-the-badge)
+![Backend](https://img.shields.io/badge/Backend-Spring%20Boot%20%2B%20MySQL-A585E8?style=for-the-badge)
 
-A playful animal-themed memory matching game built with native Android, Java and data structures and algorithms.
+A playful animal-themed memory matching game built with native Android, Java and data structures and algorithms. It works fully offline, and an optional account connects it to the [PawFlip API](https://github.com/janhviiiiii/pawflip-api) for cloud score saving and a global leaderboard.
 
 ---
 
 ## Overview
 
-PawFlip challenges players to discover matching animal cards while improving memory, concentration and pattern recognition. Its pastel lavender interface, animated cards and three difficulty levels create a friendly gaming experience without requiring an internet connection or account.
+PawFlip challenges players to discover matching animal cards while improving memory, concentration and pattern recognition. Its pastel lavender interface, animated cards and three difficulty levels create a friendly gaming experience that works without an internet connection or account. Players who log in also get their scores saved online and can compete on a global leaderboard.
 
 ## Features
 
@@ -25,6 +27,8 @@ PawFlip challenges players to discover matching animal cards while improving mem
 - Pause, resume and restart controls
 - Results with accuracy and star ratings
 - Offline personal leaderboard and game history
+- Optional account: login, register and guest mode
+- Online score upload with an offline queue, and a global leaderboard
 - Local player profile and persistent statistics
 - Background music, sound effects and optional vibration
 - Responsive XML layouts and scalable vector drawables
@@ -51,7 +55,7 @@ PawFlip challenges players to discover matching animal cards while improving mem
 | Action | Score |
 | --- | ---: |
 | Correct match | +100 |
-| Incorrect match | −10 |
+| Incorrect match | -10 |
 | Minimum score | 0 |
 
 Accuracy = (Matched pairs / Total moves) × 100
@@ -82,7 +86,7 @@ Leaderboard records are ranked separately by difficulty using score, moves and e
 | UI | XML, AndroidX, ConstraintLayout, RecyclerView |
 | Local storage | SharedPreferences and Gson |
 | Networking | Retrofit 2, OkHttp 4 and Gson |
-| Backend | PawFlip API (Spring Boot + MySQL), separate repository |
+| Backend | [PawFlip API](https://github.com/janhviiiiii/pawflip-api) (Java 17, Spring Boot, Spring JDBC, MySQL), separate repository |
 | Build system | Gradle |
 | IDE | Android Studio |
 | Minimum Android version | Android 7.0 (API 24) |
@@ -128,11 +132,13 @@ Accounts are optional. Guests can still play fully offline with everything store
    # Android emulator (default, can be omitted)
    pawflip.apiBaseUrl=http://10.0.2.2:8081/api/
 
-   # Real phone on the same Wi-Fi: use the PC's IPv4 address from `ipconfig`
+   # Real phone: use the PC's IPv4 address from `ipconfig`.
+   # Works on the same Wi-Fi, or on the phone's own hotspot with the PC connected to it.
    # pawflip.apiBaseUrl=http://192.168.1.5:8081/api/
    ```
 
-3. Sync Gradle and run the app. For a real phone, allow port 8081 through Windows Firewall.
+3. Sync Gradle, then rebuild and reinstall the app (the address is compiled in). For a real phone, allow port 8081 through Windows Firewall and check `http://<PC IP>:8081/api/health` in the phone's browser first.
+4. The PC's IP can change between networks, so re-check `ipconfig` and update `local.properties` whenever you switch Wi-Fi or hotspot.
 
 **Android 17+:** connecting to a server on the local network needs the *Nearby devices / local network* permission. The app asks for it the first time you log in or open the global leaderboard. If it was denied, enable it in **Settings → Apps → PawFlip → Permissions**.
 
@@ -149,6 +155,8 @@ Player preferences, game results, high scores and statistics are stored locally 
 - Android Studio with the Android SDK required by the project
 - Compatible JDK configured in Android Studio
 - Android emulator or physical device running API 24 or later
+
+The backend is in a separate repository: [janhviiiiii/pawflip-api](https://github.com/janhviiiiii/pawflip-api). Run it first if you want online features; the game itself works without it.
 
 ### Installation
 
