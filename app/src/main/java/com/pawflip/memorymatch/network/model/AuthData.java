@@ -1,6 +1,6 @@
 package com.pawflip.memorymatch.network.model;
 
-/** Data returned by POST /auth/login. */
+// Data returned by POST /auth/login.
 public class AuthData {
 
     private String token;
@@ -16,7 +16,7 @@ public class AuthData {
         return tokenType;
     }
 
-    /** ISO-8601 UTC timestamp, e.g. 2026-12-17T18:59:53.804Z */
+    // ISO-8601 UTC timestamp, e.g. 2026-12-17T18:59:53.804Z
     public String getExpiresAt() {
         return expiresAt;
     }

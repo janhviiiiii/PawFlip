@@ -86,7 +86,7 @@ public final class GameSyncManager {
         return instance;
     }
 
-    /** Queues a completed game for the logged-in player. Does nothing for guests. */
+    // Queues a completed game for the logged-in player. Does nothing for guests.
     public void enqueue(GameResult result) {
 
         int playerId = sessionManager.getPlayerId();
@@ -112,7 +112,7 @@ public final class GameSyncManager {
         savePending(pending);
     }
 
-    /** Number of games waiting to be uploaded for the logged-in player. */
+    // Number of games waiting to be uploaded for the logged-in player.
     public int getPendingCount() {
 
         int playerId = sessionManager.getPlayerId();
@@ -127,7 +127,7 @@ public final class GameSyncManager {
         return count;
     }
 
-    /** Drops queued games for the logged-in player (used by "Reset statistics"). */
+    // Drops queued games for the logged-in player (used by "Reset statistics").
     public void clearPendingForCurrentPlayer() {
 
         int playerId = sessionManager.getPlayerId();
@@ -143,7 +143,7 @@ public final class GameSyncManager {
         savePending(pending);
     }
 
-    /** Uploads queued games for the logged-in player. Safe to call at any time. */
+    // Uploads queued games for the logged-in player. Safe to call at any time.
     public void syncPending(@Nullable SyncListener listener) {
 
         if (listener != null) {

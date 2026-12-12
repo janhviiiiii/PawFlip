@@ -12,7 +12,6 @@ import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-/** Builds the single Retrofit instance used by the whole app. */
 public final class ApiClient {
 
     private static final long TIMEOUT_SECONDS = 15L;

@@ -15,7 +15,7 @@ import retrofit2.Response;
 
 /**
  * Retrofit callback that unwraps the {success, message, data} envelope.
- * Runs on the main thread. Cancelled calls report nothing.
+ * Runs on the main thread. Canceled calls report nothing.
  * A 401 response means the session is no longer valid, so it is cleared.
  */
 public abstract class ApiCallback<T> implements Callback<ApiResponse<T>> {

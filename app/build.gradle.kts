@@ -4,9 +4,6 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
-// PawFlip API address. Override per machine in local.properties (not committed):
-//   pawflip.apiBaseUrl=http://192.168.1.5:8081/api/
-// Default 10.0.2.2 is the host PC as seen from the Android emulator.
 val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) {

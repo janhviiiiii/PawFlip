@@ -2,7 +2,6 @@ package com.pawflip.memorymatch.network.model;
 
 import java.util.Map;
 
-/** Envelope used by every PawFlip API response: {success, message, data, errors}. */
 public class ApiResponse<T> {
 
     private boolean success;

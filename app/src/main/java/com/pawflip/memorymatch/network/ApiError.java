@@ -16,7 +16,7 @@ import java.util.Map;
 import okhttp3.ResponseBody;
 import retrofit2.Response;
 
-/** A failed API call: either no connection (statusCode 0) or an error response. */
+// A failed API call: either no connection (statusCode 0) or an error response.
 public final class ApiError {
 
     public static final int NO_CONNECTION = 0;
@@ -106,7 +106,7 @@ public final class ApiError {
         return statusCode == 401;
     }
 
-    /** 4xx other than 401: the request itself is wrong and retrying will not help. */
+    // 4xx other than 401: the request itself is wrong and retrying will not help.
     public boolean isClientError() {
         return statusCode >= 400 && statusCode < 500 && statusCode != 401;
     }

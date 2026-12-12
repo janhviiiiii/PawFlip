@@ -2,7 +2,7 @@ package com.pawflip.memorymatch.network.model;
 
 import com.pawflip.memorymatch.models.GameResult;
 
-/** Body of POST /games. Built from the app's GameResult. */
+// Body of POST /games. Built from the app's GameResult.
 public class GameResultRequest {
 
     private final String clientResultId;

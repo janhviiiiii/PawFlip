@@ -19,7 +19,7 @@ import retrofit2.http.PATCH;
 import retrofit2.http.POST;
 import retrofit2.http.Query;
 
-/** PawFlip REST API (paths are relative to BuildConfig.API_BASE_URL). */
+// PawFlip REST API (paths are relative to BuildConfig.API_BASE_URL).
 public interface PawFlipApi {
 
     @POST("auth/register")
